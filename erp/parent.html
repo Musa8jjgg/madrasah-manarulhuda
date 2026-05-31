@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অভিভাবক পোর্টাল — মানারুল হুদা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0D3B2E;--g2:#155E42;--g3:#1A7A54;
+  --gold:#C89B3C;--gold-l:#E8C06A;
+  --bg:#F4F2EC;--card:#FDFCF8;--border:rgba(0,0,0,0.08);
+  --text:#1A1916;--text2:#5A5850;--text3:#9A9890;
+  --green-bg:#EAF5EE;--green-txt:#0F6E40;
+  --red-bg:#FCEAEA;--red-txt:#A32D2D;
+  --amber-bg:#FEF3DC;--amber-txt:#7A4F0A;
+  --blue-bg:#E8F1FB;--blue-txt:#0C447C;
+  --fn:'Hind Siliguri',sans-serif;--fe:'Inter',sans-serif;
+}
+body{background:var(--bg);font-family:var(--fe);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+.bn{font-family:var(--fn)}
+
+/* Top nav */
+.parent-nav{background:var(--g);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.parent-nav-logo{display:flex;align-items:center;gap:10px}
+.nav-mark{width:34px;height:34px;border-radius:8px;background:rgba(200,155,60,0.18);display:flex;align-items:center;justify-content:center;color:var(--gold-l);font-size:16px;font-weight:700;font-family:var(--fn)}
+.nav-name{font-size:13.5px;font-weight:700;color:rgba(255,255,255,0.85);font-family:var(--fn)}
+.nav-sub{font-size:10.5px;color:rgba(255,255,255,0.35)}
+.nav-logout{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);padding:6px 14px;border-radius:7px;font-size:12.5px;font-family:var(--fn);cursor:pointer}
+
+/* Student banner */
+.student-banner{background:var(--g);padding:24px 20px 32px;margin-bottom:-16px}
+.sb-student-name{font-size:20px;font-weight:700;color:#fff;font-family:var(--fn);margin-bottom:4px}
+.sb-student-meta{font-size:13px;color:rgba(255,255,255,0.55);font-family:var(--fn)}
+.sb-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sb-pill{padding:5px 13px;border-radius:20px;font-size:12px;font-family:var(--fn)}
+.pill-g{background:rgba(34,160,110,0.2);color:rgba(255,255,255,0.85)}
+.pill-b{background:rgba(200,155,60,0.2);color:var(--gold-l)}
+
+/* Main content */
+.parent-content{padding:16px;max-width:640px;margin:0 auto}
+.p-card{background:var(--card);border:0.5px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:14px}
+.p-card-head{padding:14px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.p-card-title{font-size:14px;font-weight:700;font-family:var(--fn);color:var(--text)}
+.p-card-body{padding:16px 18px}
+
+/* Metric row */
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.p-metric{background:var(--card);border:0.5px solid var(--border);border-radius:11px;padding:14px 16px;text-align:center}
+.p-metric-num{font-size:22px;font-weight:700;font-family:var(--fe);line-height:1}
+.p-metric-label{font-size:11.5px;color:var(--text3);font-family:var(--fn);margin-top:4px}
+
+/* Attendance calendar */
+.cal-grid{display:flex;gap:6px;flex-wrap:wrap}
+.cal-day{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cal-tile{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.cal-tile svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ct-p{background:var(--green-bg);color:var(--green-txt)}
+.ct-a{background:var(--red-bg);color:var(--red-txt)}
+.ct-l{background:var(--amber-bg);color:var(--amber-txt)}
+.ct-n{background:var(--bg);color:var(--text3)}
+.cal-num{font-size:9.5px;color:var(--text3);font-family:var(--fe)}
+
+/* Fee row */
+.fee-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:0.5px solid var(--border)}
+.fee-row:first-child{border-top:none}
+.fee-name{font-size:13px;font-weight:500;font-family:var(--fn)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;font-family:var(--fn)}
+.badge-green{background:var(--green-bg);color:var(--green-txt)}
+.badge-amber{background:var(--amber-bg);color:var(--amber-txt)}
+.badge-red{background:var(--red-bg);color:var(--red-txt)}
+
+/* Pay button */
+.pay-btn{width:100%;padding:13px;border-radius:10px;background:var(--g);color:#fff;font-size:14px;font-weight:700;font-family:var(--fn);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.pay-btn:hover{background:var(--g2)}
+
+/* Result */
+.result-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:0.5px solid var(--border)}
+.result-row:first-child{border-top:none}
+.grade-chip{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:var(--fe)}
+.grade-A{background:#E8F5EF;color:#0F6E40}
+.grade-B{background:#E8F1FB;color:#0C447C}
+.grade-C{background:#FEF3DC;color:#7A4F0A}
+.grade-F{background:var(--red-bg);color:var(--red-txt)}
+
+/* Notice item */
+.notice-item{display:flex;gap:10px;padding:10px 0;border-top:0.5px solid var(--border)}
+.notice-item:first-child{border-top:none}
+.n-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.n-title{font-size:13px;font-weight:600;font-family:var(--fn);color:var(--text);margin-bottom:2px}
+.n-time{font-size:11px;color:var(--text3);font-family:var(--fn)}
+
+/* Bottom tabs */
+.bottom-tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:0.5px solid var(--border);display:flex;z-index:50}
+.b-tab{flex:1;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:none;background:none;transition:all 0.15s}
+.b-tab svg{width:20px;height:20px;stroke:var(--text3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.b-tab span{font-size:10.5px;color:var(--text3);font-family:var(--fn)}
+.b-tab.active svg{stroke:var(--g)}
+.b-tab.active span{color:var(--g);font-weight:700}
+.tab-content{display:none;padding-bottom:80px}
+.tab-content.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="parent-nav">
+  <div class="parent-nav-logo">
+    <div class="nav-mark">م</div>
+    <div><div class="nav-name bn">মানারুল হুদা</div><div class="nav-sub">অভিভাবক পোর্টাল</div></div>
+  </div>
+  <button class="nav-logout bn" onclick="doLogout()">লগআউট</button>
+</nav>
+
+<!-- STUDENT BANNER -->
+<div class="student-banner">
+  <div class="sb-student-name bn" id="p-student-name">লোড হচ্ছে...</div>
+  <div class="sb-student-meta bn" id="p-student-meta"></div>
+  <div class="sb-pills" id="p-pills"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="parent-content" style="padding-top:28px">
+
+  <!-- HOME TAB -->
+  <div class="tab-content active" id="tab-home">
+    <div class="metric-row">
+      <div class="p-metric"><div class="p-metric-num" id="p-att-pct" style="color:var(--green-txt)">—</div><div class="p-metric-label bn">এই মাসের উপস্থিতি</div></div>
+      <div class="p-metric"><div class="p-metric-num" id="p-hifz" style="color:var(--blue-txt)">—</div><div class="p-metric-label bn">হিফজ অগ্রগতি</div></div>
+      <div class="p-metric"><div class="p-metric-num" id="p-fee-status" style="color:var(--amber-txt)">—</div><div class="p-metric-label bn">ফি স্ট্যাটাস</div></div>
+    </div>
+    <!-- Notices -->
+    <div class="p-card">
+      <div class="p-card-head"><div class="p-card-title bn">সাম্প্রতিক নোটিশ</div></div>
+      <div class="p-card-body" id="p-notices">লোড হচ্ছে...</div>
+    </div>
+  </div>
+
+  <!-- ATTENDANCE TAB -->
+  <div class="tab-content" id="tab-att">
+    <div class="p-card">
+      <div class="p-card-head">
+        <div class="p-card-title bn">এই মাসের উপস্থিতি</div>
+        <span style="font-size:12.5px;font-weight:700;font-family:var(--fe);color:var(--green-txt)" id="att-month-pct">—%</span>
+      </div>
+      <div class="p-card-body">
+        <div class="cal-grid" id="p-cal-grid">লোড হচ্ছে...</div>
+        <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-family:var(--fn)"><div style="width:10px;height:10px;border-radius:3px;background:var(--green-txt)"></div>উপস্থিত</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-family:var(--fn)"><div style="width:10px;height:10px;border-radius:3px;background:#E24B4A"></div>অনুপস্থিত</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-family:var(--fn)"><div style="width:10px;height:10px;border-radius:3px;background:#BA7517"></div>দেরিতে</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEES TAB -->
+  <div class="tab-content" id="tab-fees">
+    <div class="p-card">
+      <div class="p-card-head"><div class="p-card-title bn">ফি বিবরণ</div></div>
+      <div class="p-card-body">
+        <div id="p-fees-list">লোড হচ্ছে...</div>
+        <button class="pay-btn bn" onclick="window.open('https://bkash.com','_blank')">
+          💳 bKash / Nagad দিয়ে পরিশোধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS TAB -->
+  <div class="tab-content" id="tab-results">
+    <div class="p-card">
+      <div class="p-card-head"><div class="p-card-title bn">পরীক্ষার ফলাফল</div></div>
+      <div class="p-card-body" id="p-results-list">লোড হচ্ছে...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM TABS -->
+<div class="bottom-tabs">
+  <button class="b-tab active" onclick="switchTab('home',this)">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="bn">হোম</span>
+  </button>
+  <button class="b-tab" onclick="switchTab('att',this)">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span class="bn">উপস্থিতি</span>
+  </button>
+  <button class="b-tab" onclick="switchTab('fees',this)">
+    <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    <span class="bn">ফি</span>
+  </button>
+  <button class="b-tab" onclick="switchTab('results',this)">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span class="bn">ফলাফল</span>
+  </button>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, getDocs, getDoc,
+  query, where, orderBy,
+  COLLECTIONS, toBN, formatTaka, serverTimestamp
+} from '../assets/firebase.js';
+
+const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  // Find student linked to this parent (by guardianPhone matching user email prefix or direct link)
+  // For demo: load first student or by user's linked studentId
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const uData = uDoc.exists() ? uDoc.data() : {};
+
+  let student = null;
+  if (uData.studentId) {
+    const sDoc = await getDoc(doc(db, COLLECTIONS.STUDENTS, uData.studentId));
+    if (sDoc.exists()) student = { id: sDoc.id, ...sDoc.data() };
+  }
+  // Fallback: first student
+  if (!student) {
+    const snap = await getDocs(collection(db, COLLECTIONS.STUDENTS));
+    if (!snap.empty) student = { id: snap.docs[0].id, ...snap.docs[0].data() };
+  }
+
+  if (!student) {
+    document.getElementById('p-student-name').textContent = 'কোনো শিক্ষার্থী সংযুক্ত নেই';
+    return;
+  }
+
+  // Banner
+  document.getElementById('p-student-name').textContent = student.name || '—';
+  document.getElementById('p-student-meta').textContent = `${student.department||''} · ${student.className||''} · রোল: ${student.rollNo||'—'}`;
+  document.getElementById('p-pills').innerHTML = `
+    <span class="sb-pill pill-g bn">${student.residentialType==='residential'?'আবাসিক':'অনাবাসিক'}</span>
+    <span class="sb-pill pill-b bn">ফি: ${formatTaka(student.monthlyFee||0)}/মাস</span>`;
+
+  // Load all data
+  const now = new Date();
+  const ym  = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+
+  // Attendance this month
+  const attSnap = await getDocs(query(collection(db, COLLECTIONS.ATTENDANCE), where('studentId','==',student.id)));
+  const attDocs = attSnap.docs.map(d => d.data());
+  const thisMonth = attDocs.filter(a => a.date?.startsWith(ym));
+  const present   = thisMonth.filter(a => a.status==='present').length;
+  const absent    = thisMonth.filter(a => a.status==='absent').length;
+  const late      = thisMonth.filter(a => a.status==='late').length;
+  const total     = thisMonth.length || 1;
+  const pct       = Math.round((present/total)*100);
+
+  document.getElementById('p-att-pct').textContent = toBN(pct)+'%';
+  document.getElementById('att-month-pct').textContent = toBN(pct)+'%';
+
+  // Calendar
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+  const attMap = {};
+  thisMonth.forEach(a => { attMap[a.date] = a.status; });
+  let calHTML = '';
+  for (let d=1; d<=Math.min(daysInMonth, now.getDate()); d++) {
+    const dateStr = `${ym}-${String(d).padStart(2,'0')}`;
+    const status  = attMap[dateStr];
+    let tileClass='ct-n', icon='<circle cx="12" cy="12" r="2"/>';
+    if (status==='present') { tileClass='ct-p'; icon='<polyline points="20 6 9 17 4 12"/>'; }
+    if (status==='absent')  { tileClass='ct-a'; icon='<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'; }
+    if (status==='late')    { tileClass='ct-l'; icon='<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'; }
+    calHTML += `<div class="cal-day"><div class="cal-tile ${tileClass}"><svg viewBox="0 0 24 24">${icon}</svg></div><span class="cal-num">${d}</span></div>`;
+  }
+  document.getElementById('p-cal-grid').innerHTML = calHTML;
+
+  // Fees
+  const feeSnap = await getDocs(query(collection(db, COLLECTIONS.FEES), where('studentId','==',student.id), orderBy('paidAt','desc')));
+  const fees    = feeSnap.docs.map(d => d.data());
+  const paidThisMonth = fees.filter(f => f.month === ym);
+  document.getElementById('p-fee-status').textContent = paidThisMonth.length > 0 ? '✓' : '!';
+  document.getElementById('p-fee-status').style.color = paidThisMonth.length > 0 ? 'var(--green-txt)' : 'var(--amber-txt)';
+
+  const FEE_BN = { monthly:'মাসিক বেতন', exam:'পরীক্ষার ফি', annual:'বার্ষিক ফি', hostel:'আবাসিক ফি', other:'অন্যান্য' };
+  if (fees.length === 0) {
+    document.getElementById('p-fees-list').innerHTML = `<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">কোনো ফি রেকর্ড নেই</div>`;
+  } else {
+    document.getElementById('p-fees-list').innerHTML = fees.slice(0,8).map(f => {
+      const dt = f.paidAt?.toDate ? f.paidAt.toDate() : new Date();
+      return `<div class="fee-row">
+        <div><div class="fee-name bn">${FEE_BN[f.feeType]||f.feeType||'ফি'}</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--fn)">${f.month||''}</div></div>
+        <div style="text-align:right">
+          <div style="font-size:13.5px;font-weight:700;font-family:var(--fe)">${formatTaka(f.amount||0)}</div>
+          <span class="badge badge-green">পরিশোধিত</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Hifz progress (from results)
+  document.getElementById('p-hifz').textContent = '—';
+
+  // Results
+  const resSnap = await getDocs(query(collection(db, COLLECTIONS.RESULTS), where('studentId','==',student.id)));
+  const results = resSnap.docs.map(d => d.data());
+  if (results.length === 0) {
+    document.getElementById('p-results-list').innerHTML = `<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">কোনো ফলাফল এখনো দেওয়া হয়নি</div>`;
+  } else {
+    const gradeInfo = (g) => {
+      if (g==='A+'||g==='A') return 'grade-A';
+      if (g==='B') return 'grade-B';
+      if (g==='C') return 'grade-C';
+      return 'grade-F';
+    };
+    document.getElementById('p-results-list').innerHTML = results.map(r => `
+      <div class="result-row">
+        <div><div style="font-size:13px;font-weight:600;font-family:var(--fn)">${r.exam||'—'}</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--fn)">${r.marks||0} / ${r.totalMarks||100} · ${r.percentage||0}%</div></div>
+        <div class="grade-chip ${gradeInfo(r.grade)}">${r.grade||'—'}</div>
+      </div>`).join('');
+  }
+
+  // Notices
+  const noticeSnap = await getDocs(query(collection(db, COLLECTIONS.NOTICES), orderBy('createdAt','desc')));
+  const notices = noticeSnap.docs.slice(0,4).map(d => d.data());
+  const TYPE_COLOR = { urgent:'#E24B4A', info:'#0F6E40', event:'#BA7517' };
+  document.getElementById('p-notices').innerHTML = notices.length === 0
+    ? `<div style="text-align:center;padding:20px;color:var(--text3);font-family:var(--fn)">কোনো নোটিশ নেই</div>`
+    : notices.map(n => {
+        const dt = n.createdAt?.toDate ? n.createdAt.toDate() : new Date();
+        return `<div class="notice-item">
+          <div class="n-dot" style="background:${TYPE_COLOR[n.type]||'#0F6E40'}"></div>
+          <div><div class="n-title">${n.title||''}</div><div class="n-time bn">${dt.getDate()} ${MONTHS_BN[dt.getMonth()]}</div></div>
+        </div>`;
+      }).join('');
+});
+
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+window.switchTab = function(tab, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.b-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  el.classList.add('active');
+};
+</script>
+</body>
+</html>

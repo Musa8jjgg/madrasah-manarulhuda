@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ভর্তি আবেদন — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+<style>
+.adm-card{background:var(--card);border:0.5px solid var(--border);border-radius:13px;padding:18px 20px;transition:all 0.2s}
+.adm-card:hover{border-color:rgba(21,94,66,0.2);box-shadow:0 3px 14px rgba(0,0,0,0.06)}
+.adm-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.adm-name{font-size:15px;font-weight:700;font-family:var(--fn);color:var(--text)}
+.adm-meta{font-size:12px;color:var(--text3);font-family:var(--fn);margin-top:2px}
+.adm-divider{height:0.5px;background:var(--border);margin:12px 0}
+.adm-info-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.adm-info-item .lbl{font-size:10.5px;color:var(--text3);font-family:var(--fn)}
+.adm-info-item .val{font-size:12.5px;font-weight:600;font-family:var(--fn);color:var(--text)}
+.adm-actions{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border)}
+.adm-btn{flex:1;padding:8px;border-radius:8px;font-size:12.5px;font-weight:600;font-family:var(--fn);border:none;cursor:pointer;transition:all 0.15s}
+.adm-approve{background:var(--green-bg);color:var(--green-txt)}
+.adm-approve:hover{background:#D4EDDA}
+.adm-reject{background:var(--red-bg);color:var(--red-txt)}
+.adm-reject:hover{background:#FADADD}
+.adm-pending{background:var(--amber-bg);color:var(--amber-txt)}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.adm-stat{background:var(--card);border:0.5px solid var(--border);border-radius:11px;padding:14px 16px}
+.adm-stat-num{font-size:22px;font-weight:700;font-family:var(--fe);line-height:1}
+.adm-stat-label{font-size:11.5px;color:var(--text3);font-family:var(--fn);margin-top:4px}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+</style>
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+  <aside class="sidebar">
+    <div class="sb-logo"><div class="sb-mark">م</div><div><div class="sb-name bn">মানারুল হুদা</div><div class="sb-sub">ERP System</div></div></div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item" href="index.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sb-label bn">ড্যাশবোর্ড</span></a>
+    <a class="sb-item" href="students.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sb-label bn">শিক্ষার্থী</span></a>
+    <a class="sb-item" href="attendance.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="sb-label bn">উপস্থিতি</span></a>
+    <a class="sb-item" href="fees.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sb-label bn">ফি ব্যবস্থাপনা</span></a>
+    <a class="sb-item" href="results.html"><svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label bn">ফলাফল</span></a>
+    <div class="sb-section">একাডেমিক</div>
+    <a class="sb-item active" href="admission.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="sb-label bn">ভর্তি আবেদন</span></a>
+    <a class="sb-item" href="notices.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="sb-label bn">নোটিশ</span></a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div><div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div><div class="sb-urole" id="sb-userrole">--</div></div>
+        <button class="sb-logout-btn" onclick="doLogout()"><svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="erp-main">
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">ভর্তি আবেদন ব্যবস্থাপনা</div>
+        <div class="erp-page-sub bn" id="adm-sub">লোড হচ্ছে...</div>
+      </div>
+      <div class="topbar-right">
+        <button class="erp-btn primary bn" onclick="openNewAdmModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন আবেদন
+        </button>
+      </div>
+    </div>
+
+    <div class="erp-content">
+      <div class="adm-stats">
+        <div class="adm-stat"><div class="adm-stat-num" id="adm-total">—</div><div class="adm-stat-label bn">মোট আবেদন</div></div>
+        <div class="adm-stat"><div class="adm-stat-num" id="adm-pending" style="color:var(--amber-txt)">—</div><div class="adm-stat-label bn">পর্যালোচনাধীন</div></div>
+        <div class="adm-stat"><div class="adm-stat-num" id="adm-approved" style="color:var(--green-txt)">—</div><div class="adm-stat-label bn">অনুমোদিত</div></div>
+        <div class="adm-stat"><div class="adm-stat-num" id="adm-rejected" style="color:var(--red-txt)">—</div><div class="adm-stat-label bn">প্রত্যাখ্যাত</div></div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar" style="margin-bottom:16px">
+        <select class="filter-select bn" id="adm-status-filter" onchange="renderAdmissions()">
+          <option value="">সব স্ট্যাটাস</option>
+          <option value="pending">পর্যালোচনাধীন</option>
+          <option value="approved">অনুমোদিত</option>
+          <option value="rejected">প্রত্যাখ্যাত</option>
+        </select>
+        <select class="filter-select bn" id="adm-dept-filter" onchange="renderAdmissions()">
+          <option value="">সব বিভাগ</option>
+          <option value="হিফজ">হিফজ</option>
+          <option value="নাজেরা">নাজেরা</option>
+          <option value="একাডেমিক">একাডেমিক</option>
+        </select>
+        <input type="text" class="search-input bn" id="adm-search" placeholder="নাম বা ফোন খুঁজুন..." oninput="renderAdmissions()" style="max-width:220px">
+      </div>
+
+      <div class="adm-grid" id="adm-grid">
+        <div style="text-align:center;padding:60px;color:var(--text3);font-family:var(--fn);grid-column:1/-1">লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW ADMISSION MODAL -->
+<div class="modal-overlay" id="adm-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head"><div class="modal-title bn">নতুন ভর্তি আবেদন</div><button class="modal-close" onclick="document.getElementById('adm-modal').style.display='none'">✕</button></div>
+    <div class="modal-body" style="max-height:65vh;overflow-y:auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label bn">শিক্ষার্থীর নাম *</label><input type="text" class="form-input bn" id="an-name" placeholder="পূর্ণ নাম"></div>
+        <div class="form-group"><label class="form-label bn">বয়স</label><input type="number" class="form-input" id="an-age" placeholder="বছর" min="3" max="20"></div>
+        <div class="form-group"><label class="form-label bn">লিঙ্গ</label><select class="form-select bn" id="an-gender"><option value="male">বালক</option><option value="female">বালিকা</option></select></div>
+        <div class="form-group"><label class="form-label bn">বিভাগ *</label><select class="form-select bn" id="an-dept"><option value="">বেছে নিন</option><option value="হিফজ">হিফজ বিভাগ</option><option value="নাজেরা">নাজেরা বিভাগ</option><option value="একাডেমিক">একাডেমিক বিভাগ</option><option value="নুরানী">নুরানী বিভাগ</option></select></div>
+        <div class="form-group"><label class="form-label bn">আবাসিক ধরন</label><select class="form-select bn" id="an-type"><option value="residential">আবাসিক</option><option value="non-residential">অনাবাসিক</option><option value="daycare">ডে কেয়ার</option></select></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label bn">অভিভাবকের নাম *</label><input type="text" class="form-input bn" id="an-guardian" placeholder="বাবা/মায়ের নাম"></div>
+        <div class="form-group"><label class="form-label bn">অভিভাবকের ফোন *</label><input type="tel" class="form-input" id="an-phone" placeholder="01XXXXXXXXX"></div>
+        <div class="form-group"><label class="form-label bn">আবেদনের তারিখ</label><input type="date" class="form-input" id="an-date"></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label bn">ঠিকানা</label><input type="text" class="form-input bn" id="an-address" placeholder="গ্রাম/এলাকা, জেলা"></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label bn">নোট</label><input type="text" class="form-input bn" id="an-note" placeholder="বিশেষ তথ্য..."></div>
+      </div>
+      <div id="adm-error" style="display:none;background:var(--red-bg);border-radius:8px;padding:10px 14px;font-family:var(--fn);font-size:13px;color:var(--red-txt);margin-top:8px"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="document.getElementById('adm-modal').style.display='none'">বাতিল</button>
+      <button class="erp-btn primary bn" onclick="saveAdmission()">আবেদন সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, addDoc, getDocs, getDoc, updateDoc,
+  query, orderBy, COLLECTIONS, toBN, serverTimestamp
+} from '../assets/firebase.js';
+
+let allAdmissions = [];
+const MONTHS_BN = ['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : { name: user.email };
+  document.getElementById('sb-avatar').textContent   = (u.name||'AD').slice(0,2);
+  document.getElementById('sb-username').textContent = u.name || user.email;
+  document.getElementById('sb-userrole').textContent = u.role || 'admin';
+  document.getElementById('an-date').value = new Date().toISOString().split('T')[0];
+  await loadAdmissions();
+});
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+async function loadAdmissions() {
+  const snap = await getDocs(query(collection(db, COLLECTIONS.ADMISSIONS), orderBy('createdAt','desc')));
+  allAdmissions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  updateStats();
+  renderAdmissions();
+}
+
+function updateStats() {
+  const total    = allAdmissions.length;
+  const pending  = allAdmissions.filter(a => a.status==='pending').length;
+  const approved = allAdmissions.filter(a => a.status==='approved').length;
+  const rejected = allAdmissions.filter(a => a.status==='rejected').length;
+  document.getElementById('adm-total').textContent    = toBN(total);
+  document.getElementById('adm-pending').textContent  = toBN(pending);
+  document.getElementById('adm-approved').textContent = toBN(approved);
+  document.getElementById('adm-rejected').textContent = toBN(rejected);
+  document.getElementById('adm-sub').textContent = `মোট ${toBN(total)} আবেদন · ${toBN(pending)} টি পর্যালোচনাধীন`;
+}
+
+window.renderAdmissions = function() {
+  const status = document.getElementById('adm-status-filter').value;
+  const dept   = document.getElementById('adm-dept-filter').value;
+  const search = document.getElementById('adm-search').value.trim().toLowerCase();
+  const filtered = allAdmissions.filter(a => {
+    const matchS = !status || a.status === status;
+    const matchD = !dept   || a.department?.includes(dept);
+    const matchQ = !search || a.studentName?.toLowerCase().includes(search) || a.guardianPhone?.includes(search);
+    return matchS && matchD && matchQ;
+  });
+  const grid = document.getElementById('adm-grid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="text-align:center;padding:60px;color:var(--text3);font-family:var(--fn);grid-column:1/-1">কোনো আবেদন পাওয়া যায়নি</div>`;
+    return;
+  }
+  const statusInfo = {
+    pending:  { badge:'badge-amber', label:'পর্যালোচনাধীন' },
+    approved: { badge:'badge-green', label:'অনুমোদিত' },
+    rejected: { badge:'badge-red',   label:'প্রত্যাখ্যাত' },
+  };
+  grid.innerHTML = filtered.map((a,i) => {
+    const dt   = a.createdAt?.toDate ? a.createdAt.toDate() : new Date();
+    const info = statusInfo[a.status] || statusInfo.pending;
+    const col  = ['av-a','av-b','av-c','av-d','av-e'][i%5];
+    return `
+      <div class="adm-card">
+        <div class="adm-top">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="s-av ${col}" style="width:40px;height:40px;border-radius:10px;font-size:14px">${(a.studentName||'??').slice(0,2)}</div>
+            <div>
+              <div class="adm-name">${a.studentName||'—'}</div>
+              <div class="adm-meta bn">${a.department||''} · ${a.age||''}  বছর · ${a.gender==='female'?'বালিকা':'বালক'}</div>
+            </div>
+          </div>
+          <span class="badge ${info.badge}">${info.label}</span>
+        </div>
+        <div class="adm-divider"></div>
+        <div class="adm-info-row">
+          <div class="adm-info-item"><div class="lbl bn">অভিভাবক</div><div class="val bn">${a.guardianName||'—'}</div></div>
+          <div class="adm-info-item"><div class="lbl">ফোন</div><div class="val"><a href="tel:${a.guardianPhone}" style="color:var(--g3)">${a.guardianPhone||'—'}</a></div></div>
+          <div class="adm-info-item"><div class="lbl bn">আবাসিক</div><div class="val bn">${a.residentialType==='residential'?'আবাসিক':a.residentialType==='daycare'?'ডে কেয়ার':'অনাবাসিক'}</div></div>
+          <div class="adm-info-item"><div class="lbl bn">তারিখ</div><div class="val">${dt.getDate()} ${MONTHS_BN[dt.getMonth()]}</div></div>
+        </div>
+        ${a.note ? `<div style="font-size:12px;color:var(--text3);font-family:var(--fn);margin-bottom:6px">${a.note}</div>` : ''}
+        ${a.status === 'pending' ? `
+        <div class="adm-actions">
+          <button class="adm-btn adm-approve bn" onclick="updateStatus('${a.id}','approved')">✓ অনুমোদন করুন</button>
+          <button class="adm-btn adm-reject  bn" onclick="updateStatus('${a.id}','rejected')">✗ প্রত্যাখ্যান</button>
+          <button class="adm-btn adm-pending bn" onclick="convertToStudent('${a.id}')">→ ভর্তি করুন</button>
+        </div>` : `
+        <div style="padding-top:10px;border-top:0.5px solid var(--border);display:flex;gap:8px">
+          ${a.status==='approved' ? `<button class="adm-btn adm-pending bn" onclick="convertToStudent('${a.id}')">→ ভর্তি করুন</button>` : ''}
+          <button class="adm-btn bn" style="background:var(--bg);color:var(--text2)" onclick="updateStatus('${a.id}','pending')">⟳ পুনরায় পর্যালোচনা</button>
+        </div>`}
+      </div>`;
+  }).join('');
+};
+
+window.updateStatus = async function(id, status) {
+  await updateDoc(doc(db, COLLECTIONS.ADMISSIONS, id), { status, updatedAt: serverTimestamp() });
+  await loadAdmissions();
+  const msgs = { approved:'আবেদন অনুমোদিত হয়েছে ✓', rejected:'আবেদন প্রত্যাখ্যাত হয়েছে', pending:'পুনরায় পর্যালোচনায় রাখা হয়েছে' };
+  showToast(msgs[status]||'আপডেট হয়েছে');
+};
+
+window.convertToStudent = async function(id) {
+  const a = allAdmissions.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`${a.studentName} কে শিক্ষার্থী তালিকায় যোগ করবেন?`)) return;
+  try {
+    await addDoc(collection(db, COLLECTIONS.STUDENTS), {
+      name: a.studentName, department: a.department||'',
+      gender: a.gender||'male', age: a.age||0,
+      residentialType: a.residentialType||'residential',
+      guardianName: a.guardianName||'', guardianPhone: a.guardianPhone||'',
+      address: a.address||'', admissionDate: a.applicationDate||'',
+      monthlyFee: 2000, createdAt: serverTimestamp(),
+    });
+    await updateDoc(doc(db, COLLECTIONS.ADMISSIONS, id), { status:'approved', convertedAt: serverTimestamp() });
+    await loadAdmissions();
+    showToast(`${a.studentName} শিক্ষার্থী তালিকায় যোগ হয়েছে ✓`);
+  } catch(e) { showToast('সমস্যা: '+e.message,'error'); }
+};
+
+window.openNewAdmModal = function() { document.getElementById('adm-modal').style.display='flex'; };
+
+window.saveAdmission = async function() {
+  const name     = document.getElementById('an-name').value.trim();
+  const guardian = document.getElementById('an-guardian').value.trim();
+  const phone    = document.getElementById('an-phone').value.trim();
+  const dept     = document.getElementById('an-dept').value;
+  const errEl    = document.getElementById('adm-error');
+  if (!name||!guardian||!phone||!dept) {
+    errEl.style.display='block'; errEl.textContent='নাম, অভিভাবক, ফোন ও বিভাগ অবশ্যই দিন।'; return;
+  }
+  try {
+    await addDoc(collection(db, COLLECTIONS.ADMISSIONS), {
+      studentName: name, age: parseInt(document.getElementById('an-age').value)||0,
+      gender: document.getElementById('an-gender').value,
+      department: dept, residentialType: document.getElementById('an-type').value,
+      guardianName: guardian, guardianPhone: phone,
+      address: document.getElementById('an-address').value.trim(),
+      note: document.getElementById('an-note').value.trim(),
+      applicationDate: document.getElementById('an-date').value,
+      status: 'pending', createdAt: serverTimestamp(),
+    });
+    document.getElementById('adm-modal').style.display='none';
+    await loadAdmissions();
+    showToast('নতুন আবেদন সংরক্ষিত হয়েছে ✓');
+  } catch(e) { errEl.style.display='block'; errEl.textContent='সমস্যা: '+e.message; }
+};
+
+function showToast(msg,type='success'){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${type==='error'?'var(--red-txt)':'var(--green-txt)'};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:320px`;
+  t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+['adm-modal'].forEach(id=>document.getElementById(id).addEventListener('click',function(e){if(e.target===this)this.style.display='none';}));
+</script>
+</body>
+</html>

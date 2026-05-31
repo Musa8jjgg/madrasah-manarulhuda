@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-mark">م</div>
+      <div>
+        <div class="sb-name bn">মানারুল হুদা</div>
+        <div class="sb-sub">ERP System</div>
+      </div>
+    </div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item active" href="index.html">
+      <svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="sb-label bn">ড্যাশবোর্ড</span>
+    </a>
+    <a class="sb-item" href="students.html" data-role="admin teacher">
+      <svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="sb-label bn">শিক্ষার্থী</span>
+      <span class="sb-badge sb-badge-gold" id="sb-student-count">...</span>
+    </a>
+    <a class="sb-item" href="attendance.html" data-role="admin teacher">
+      <svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="sb-label bn">উপস্থিতি</span>
+    </a>
+    <a class="sb-item" href="fees.html" data-role="admin">
+      <svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <span class="sb-label bn">ফি ব্যবস্থাপনা</span>
+      <span class="sb-badge sb-badge-red" id="sb-due-count">...</span>
+    </a>
+    <a class="sb-item" href="results.html" data-role="admin teacher">
+      <svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="sb-label bn">ফলাফল</span>
+    </a>
+    <div class="sb-section" data-role="admin">একাডেমিক</div>
+    <a class="sb-item" href="admission.html" data-role="admin">
+      <svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      <span class="sb-label bn">ভর্তি আবেদন</span>
+      <span class="sb-badge sb-badge-gold" id="sb-admission-count">...</span>
+    </a>
+    <a class="sb-item" href="notices.html" data-role="admin teacher">
+      <svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="sb-label bn">নোটিশ</span>
+    </a>
+    <div class="sb-section" data-role="admin">অন্যান্য</div>
+    <a class="sb-item" href="../index.html" data-role="admin"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="sb-label bn">মূল ওয়েবসাইট</span></a>
+    <div class="sb-section" data-role="admin">সেটিংস</div>
+    <a class="sb-item" href="settings.html" data-role="admin">
+      <svg class="sb-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      <span class="sb-label bn">সেটিংস</span>
+    </a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div>
+          <div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div>
+          <div class="sb-urole" id="sb-userrole">--</div>
+        </div>
+        <button class="sb-logout-btn" onclick="doLogout()" title="লগআউট">
+          <svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="erp-main">
+    <!-- Topbar -->
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">আজকের সংক্ষিপ্ত চিত্র</div>
+        <div class="erp-page-sub bn" id="today-date">লোড হচ্ছে...</div>
+      </div>
+      <div class="topbar-right">
+        <a href="../admin/index.html" class="erp-btn bn" data-role="admin" style="background:rgba(200,155,60,0.1);border-color:rgba(200,155,60,0.3);color:var(--amber-txt)">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Homepage সম্পাদনা
+        </a>
+        <button class="erp-btn bn" id="logout-btn" onclick="window.doLogout()" style="background:var(--red-bg);border-color:rgba(163,45,45,0.2);color:var(--red-txt)">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          লগআউট
+        </button>
+        <button class="erp-btn bn" data-role="admin" onclick="window.location.href='admission.html'">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন ভর্তি
+        </button>
+        <button class="erp-btn primary bn" onclick="window.location.href='attendance.html'">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          উপস্থিতি দিন
+        </button>
+        <div class="erp-icon-btn" title="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="erp-icon-btn" title="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot" id="notif-dot" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="erp-content">
+
+      <!-- Metrics -->
+      <div class="metrics-grid" id="metrics-grid">
+        <div class="metric-card"><div class="metric-top"><span class="metric-label bn">মোট শিক্ষার্থী</span><div class="metric-icon-box mi-green"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div><div class="metric-value" id="m-students">—</div><div class="metric-note bn" id="m-students-note">লোড হচ্ছে</div></div>
+        <div class="metric-card"><div class="metric-top"><span class="metric-label bn">আজকের উপস্থিতি</span><div class="metric-icon-box mi-blue"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div><div class="metric-value" id="m-attendance" style="color:var(--blue-txt)">—</div><div class="metric-note bn" id="m-att-note">লোড হচ্ছে</div></div>
+        <div class="metric-card" data-role="admin"><div class="metric-top"><span class="metric-label bn">বকেয়া ফি (৳)</span><div class="metric-icon-box mi-amber"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div></div><div class="metric-value" id="m-dues" style="color:var(--amber-txt)">—</div><div class="metric-note bn" id="m-dues-note">লোড হচ্ছে</div></div>
+        <div class="metric-card" data-role="admin"><div class="metric-top"><span class="metric-label bn">নতুন আবেদন</span><div class="metric-icon-box mi-green"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div></div><div class="metric-value" id="m-admissions">—</div><div class="metric-note bn">পর্যালোচনার অপেক্ষায়</div></div>
+      </div>
+
+      <!-- Two col -->
+      <div class="erp-two-col">
+        <!-- Today's attendance summary -->
+        <div class="erp-card">
+          <div class="erp-card-head">
+            <div>
+              <div class="erp-card-title bn">আজকের উপস্থিতি সারসংক্ষেপ</div>
+              <div class="erp-card-sub bn" id="att-date-label">আজ</div>
+            </div>
+            <a href="attendance.html" class="erp-card-link bn">উপস্থিতি দিন →</a>
+          </div>
+          <div class="erp-card-body" id="att-summary">
+            <div style="text-align:center;padding:30px;color:var(--text3);font-family:var(--fn)">
+              লোড হচ্ছে...
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <!-- Notices -->
+          <div class="erp-card">
+            <div class="erp-card-head">
+              <div class="erp-card-title bn">সাম্প্রতিক নোটিশ</div>
+              <a href="notices.html" class="erp-card-link bn">সব দেখুন →</a>
+            </div>
+            <div class="erp-card-body" id="notices-list">
+              <div style="text-align:center;padding:20px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+            </div>
+          </div>
+
+          <!-- Weekly chart -->
+          <div class="erp-card">
+            <div class="erp-card-head">
+              <div class="erp-card-title bn">সাপ্তাহিক উপস্থিতি</div>
+              <span style="font-size:12px;font-weight:700;color:var(--green-txt);font-family:var(--fe)" id="weekly-pct">—%</span>
+            </div>
+            <div class="erp-card-body">
+              <div class="mini-bar-chart" id="weekly-chart">
+                <div class="mini-bar-col"><div class="mini-bar" style="height:0%"></div><div class="mini-bar-label">শনি</div></div>
+                <div class="mini-bar-col"><div class="mini-bar" style="height:0%"></div><div class="mini-bar-label">রবি</div></div>
+                <div class="mini-bar-col"><div class="mini-bar" style="height:0%"></div><div class="mini-bar-label">সোম</div></div>
+                <div class="mini-bar-col"><div class="mini-bar" style="height:0%"></div><div class="mini-bar-label">মঙ্গল</div></div>
+                <div class="mini-bar-col"><div class="mini-bar" style="height:0%"></div><div class="mini-bar-label">বুধ</div></div>
+                <div class="mini-bar-col"><div class="mini-bar active-bar" style="height:0%"></div><div class="mini-bar-label">বৃহঃ</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="erp-two-col-equal">
+        <!-- Fee dues -->
+        <div class="erp-card" id="dues-widget">
+          <div class="erp-card-head">
+            <div>
+              <div class="erp-card-title bn">বকেয়া ফি তালিকা</div>
+              <div class="erp-card-sub bn" id="total-due-label">লোড হচ্ছে...</div>
+            </div>
+            <a href="fees.html" class="erp-btn erp-btn-sm primary bn" style="font-size:11.5px;padding:5px 12px;border-radius:7px;background:var(--g);color:#fff;border:none;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:5px">
+              <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              রিমাইন্ডার
+            </a>
+          </div>
+          <div class="erp-card-body" id="fee-dues-list">
+            <div style="text-align:center;padding:30px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+          </div>
+        </div>
+
+        <!-- New admissions -->
+        <div class="erp-card" id="admissions-widget">
+          <div class="erp-card-head">
+            <div class="erp-card-title bn">নতুন ভর্তির আবেদন</div>
+            <a href="admission.html" class="erp-card-link bn">সব দেখুন →</a>
+          </div>
+          <div class="erp-card-body" id="admission-list">
+            <div style="text-align:center;padding:30px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end content -->
+  </div><!-- end main -->
+</div><!-- end shell -->
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut, setDoc, serverTimestamp,
+  collection, query, where, getDocs, onSnapshot,
+  orderBy, doc, getDoc, COLLECTIONS, todayDate, formatTaka, toBN
+} from '../assets/firebase.js';
+
+// ── Auth check ───────────────────────────────────────────────
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  // Load user info
+  const userDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  let udata = userDoc.exists() ? userDoc.data() : {};
+
+  // ── Email দিয়ে role detect ─────────────────────────────
+  if (!udata.role) {
+    const email = user.email || '';
+    udata.role = email.includes('parent')  ? 'parent'  :
+                 email.includes('teacher') ? 'teacher' : 'admin';
+    udata.name = udata.name || email.split('@')[0];
+
+    // Firestore-এ save করি ভবিষ্যতের জন্য
+    try {
+      await setDoc(doc(db, COLLECTIONS.USERS, user.uid), {
+        name: udata.name, email: email,
+        role: udata.role, createdAt: serverTimestamp()
+      });
+    } catch(e) { /* ignore */ }
+  }
+  const initials = udata.name ? udata.name.slice(0,2) : 'AD';
+  document.getElementById('sb-avatar').textContent   = initials;
+  document.getElementById('sb-username').textContent = udata.name || user.email;
+  document.getElementById('sb-userrole').textContent = udata.role || 'admin';
+
+  // ── Role-based UI ────────────────────────────────────────
+  const userRole = udata.role || 'admin';
+  applyRoleUI(userRole, udata);
+  loadDashboard(userRole);
+});
+
+window.doLogout = async () => {
+  await signOut(auth);
+  window.location.href = 'login.html';
+};
+
+// ── Today date label ─────────────────────────────────────────
+const days = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const now = new Date();
+document.getElementById('today-date').textContent =
+  `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} · শিক্ষাবর্ষ ২০২৫-২৬`;
+document.getElementById('att-date-label').textContent = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+// ── Load dashboard ───────────────────────────────────────────
+
+// ── Role-based UI ─────────────────────────────────────────────
+function applyRoleUI(role, udata) {
+  // Sidebar items hide/show based on role
+  document.querySelectorAll('.sb-item[data-role], .sb-section[data-role]').forEach(item => {
+    const allowed = item.getAttribute('data-role').split(' ');
+    item.style.display = allowed.includes(role) ? '' : 'none';
+  });
+
+  // Topbar buttons hide/show based on role
+  document.querySelectorAll('.erp-btn[data-role], a.erp-btn[data-role]').forEach(btn => {
+    const allowed = btn.getAttribute('data-role').split(' ');
+    btn.style.display = allowed.includes(role) ? '' : 'none';
+  });
+
+  // Stat cards hide/show based on role
+  document.querySelectorAll('.stat-card[data-role]').forEach(card => {
+    const allowed = card.getAttribute('data-role').split(' ');
+    card.style.display = allowed.includes(role) ? '' : 'none';
+  });
+
+  // বেকায়া ফি তালিকা ও নতুন ভর্তি আবেদন widgets — admin only
+  const adminWidgets = ['dues-widget', 'admissions-widget'];
+  adminWidgets.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = role === 'admin' ? '' : 'none';
+  });
+
+  // Role badge color
+  const roleEl = document.getElementById('sb-userrole');
+  if (roleEl) {
+    const roleLabels = { admin:'অ্যাডমিন', teacher:'শিক্ষক', parent:'অভিভাবক' };
+    roleEl.textContent = roleLabels[role] || role;
+    roleEl.style.color = role === 'admin' ? 'var(--gold-l)' :
+                         role === 'teacher' ? '#6EE7B7' : '#93C5FD';
+  }
+
+  // Dashboard title based on role
+  const titleEl = document.getElementById('erp-page-title') || document.querySelector('.erp-page-title');
+  if (titleEl) {
+    const titles = {
+      admin:   'আজকের সংক্ষিপ্ত চিত্র',
+      teacher: 'শিক্ষক ড্যাশবোর্ড',
+      parent:  'অভিভাবক পোর্টাল'
+    };
+    titleEl.textContent = titles[role] || titles.admin;
+  }
+
+  // Parent role → redirect to parent portal
+  if (role === 'parent') {
+    window.location.href = 'parent.html';
+    return;
+  }
+}
+
+async function loadDashboard(role='admin') {
+  const today = todayDate();
+
+  // 1. Students count
+  const stuSnap = await getDocs(collection(db, COLLECTIONS.STUDENTS));
+  const totalStudents = stuSnap.size;
+  document.getElementById('m-students').textContent = toBN(totalStudents);
+  document.getElementById('m-students-note').textContent = 'সক্রিয় শিক্ষার্থী';
+  document.getElementById('sb-student-count').textContent = toBN(totalStudents);
+
+  // 2. Today attendance
+  const attSnap = await getDocs(
+    query(collection(db, COLLECTIONS.ATTENDANCE), where('date','==',today))
+  );
+  const presentCount = attSnap.docs.filter(d => d.data().status === 'present').length;
+  const absentCount  = attSnap.docs.filter(d => d.data().status === 'absent').length;
+  const lateCount    = attSnap.docs.filter(d => d.data().status === 'late').length;
+  const attTotal     = attSnap.size;
+  const attPct       = attTotal > 0 ? Math.round((presentCount/attTotal)*100) : 0;
+  document.getElementById('m-attendance').textContent = toBN(presentCount);
+  document.getElementById('m-att-note').textContent   = `${toBN(attPct)}% উপস্থিত`;
+
+  // Attendance summary cards
+  if (attTotal === 0) {
+    document.getElementById('att-summary').innerHTML = `
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:32px;margin-bottom:12px">📋</div>
+        <div style="font-family:var(--fn);color:var(--text3);font-size:14px">আজকের উপস্থিতি এখনো দেওয়া হয়নি</div>
+        <a href="attendance.html" style="display:inline-block;margin-top:14px;background:var(--g);color:#fff;padding:9px 20px;border-radius:8px;font-family:var(--fn);font-size:13px;font-weight:600;text-decoration:none">উপস্থিতি দিন →</a>
+      </div>`;
+  } else {
+    document.getElementById('att-summary').innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+        <div style="text-align:center;padding:16px;background:var(--green-bg);border-radius:10px">
+          <div style="font-size:24px;font-weight:700;color:var(--green-txt);font-family:var(--fe)">${toBN(presentCount)}</div>
+          <div style="font-size:12px;color:var(--green-txt);font-family:var(--fn);margin-top:4px">উপস্থিত</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--red-bg);border-radius:10px">
+          <div style="font-size:24px;font-weight:700;color:var(--red-txt);font-family:var(--fe)">${toBN(absentCount)}</div>
+          <div style="font-size:12px;color:var(--red-txt);font-family:var(--fn);margin-top:4px">অনুপস্থিত</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--amber-bg);border-radius:10px">
+          <div style="font-size:24px;font-weight:700;color:var(--amber-txt);font-family:var(--fe)">${toBN(lateCount)}</div>
+          <div style="font-size:12px;color:var(--amber-txt);font-family:var(--fn);margin-top:4px">দেরিতে</div>
+        </div>
+      </div>
+      <div style="background:var(--bg);border-radius:8px;height:8px;overflow:hidden">
+        <div style="height:100%;width:${attPct}%;background:var(--green-txt);border-radius:8px;transition:width 0.5s"></div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);font-family:var(--fn);margin-top:8px;text-align:right">${toBN(attPct)}% উপস্থিত (${toBN(attTotal)} জনের মধ্যে)</div>`;
+  }
+
+  // 3. Fee dues
+  const feesSnap = await getDocs(
+    query(collection(db, COLLECTIONS.FEES), where('status','==','due'))
+  );
+  const dueCount  = feesSnap.size;
+  const dueTotal  = feesSnap.docs.reduce((sum,d) => sum + (d.data().amount||0), 0);
+  document.getElementById('m-dues').textContent = formatTaka(dueTotal);
+  document.getElementById('m-dues-note').textContent = `${toBN(dueCount)} জন বকেয়া`;
+  document.getElementById('sb-due-count').textContent = toBN(dueCount);
+  document.getElementById('total-due-label').textContent = `মোট ${formatTaka(dueTotal)}`;
+
+  // Fee dues list
+  const feeColors = ['av-a','av-b','av-c','av-d','av-e'];
+  const dueDocs = feesSnap.docs.slice(0,5);
+  if (dueDocs.length === 0) {
+    document.getElementById('fee-dues-list').innerHTML =
+      `<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">✅ কোনো বকেয়া নেই</div>`;
+  } else {
+    document.getElementById('fee-dues-list').innerHTML = dueDocs.map((d,i) => {
+      const f = d.data();
+      const daysStr = f.dueDays ? `${toBN(f.dueDays)} দিন বকেয়া` : 'বকেয়া';
+      const badgeCls = (f.dueDays||0) > 30 ? 'badge-red' : 'badge-amber';
+      return `<div class="fee-row">
+        <div class="fee-info">
+          <div class="s-av ${feeColors[i%5]}" style="border-radius:8px">${(f.studentName||'??').slice(0,2)}</div>
+          <div><div class="s-name bn">${f.studentName||'—'}</div><div class="s-meta bn">${f.department||''} · ${f.rollNo||''}</div></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:700;font-family:var(--fe)">${formatTaka(f.amount)}</div>
+          <span class="badge ${badgeCls}">${daysStr}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // 4. Admissions
+  const admSnap = await getDocs(
+    query(collection(db, COLLECTIONS.ADMISSIONS), where('status','==','pending'))
+  );
+  document.getElementById('m-admissions').textContent = toBN(admSnap.size);
+  document.getElementById('sb-admission-count').textContent = toBN(admSnap.size);
+  const admColors = ['av-a','av-b','av-c','av-d'];
+  const admDocs = admSnap.docs.slice(0,4);
+  if (admDocs.length === 0) {
+    document.getElementById('admission-list').innerHTML =
+      `<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">কোনো নতুন আবেদন নেই</div>`;
+  } else {
+    document.getElementById('admission-list').innerHTML = admDocs.map((d,i) => {
+      const a = d.data();
+      return `<div class="fee-row">
+        <div class="fee-info">
+          <div class="s-av ${admColors[i%4]}" style="border-radius:8px">${(a.studentName||'??').slice(0,2)}</div>
+          <div><div class="s-name bn">${a.studentName||'—'}</div><div class="s-meta bn">${a.department||''} · ${a.age||''}  বছর</div></div>
+        </div>
+        <span class="badge badge-amber">পর্যালোচনাধীন</span>
+      </div>`;
+    }).join('');
+  }
+
+  // 5. Notices (real-time)
+  onSnapshot(
+    query(collection(db, COLLECTIONS.NOTICES), orderBy('createdAt','desc')),
+    (snap) => {
+      if (snap.empty) {
+        document.getElementById('notices-list').innerHTML =
+          `<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">কোনো নোটিশ নেই</div>`;
+        return;
+      }
+      const colors = { urgent:'nd-r', info:'nd-g', event:'nd-a' };
+      document.getElementById('notices-list').innerHTML = snap.docs.slice(0,4).map(d => {
+        const n = d.data();
+        const dt = n.createdAt?.toDate ? n.createdAt.toDate() : new Date();
+        const timeStr = `${dt.getDate()} ${months[dt.getMonth()]}`;
+        return `<div class="notice-item">
+          <div class="n-dot ${colors[n.type]||'nd-g'}"></div>
+          <div><div class="n-title bn">${n.title||'নোটিশ'}</div><div class="n-time bn">${timeStr}</div></div>
+        </div>`;
+      }).join('');
+      document.getElementById('notif-dot').style.display = 'block';
+    }
+  );
+
+  // 6. Weekly attendance bars
+  loadWeeklyChart();
+}
+
+async function loadWeeklyChart() {
+  const today = new Date();
+  const days7 = [];
+  for (let i=5; i>=0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate()-i);
+    days7.push(d.toISOString().split('T')[0]);
+  }
+  const bars = document.querySelectorAll('#weekly-chart .mini-bar');
+  let totalPct = 0;
+  for (let i=0; i<days7.length; i++) {
+    const snap = await getDocs(
+      query(collection(db, COLLECTIONS.ATTENDANCE), where('date','==',days7[i]))
+    );
+    const total   = snap.size;
+    const present = snap.docs.filter(d=>d.data().status==='present').length;
+    const pct     = total > 0 ? Math.round((present/total)*100) : 0;
+    totalPct += pct;
+    if (bars[i]) bars[i].style.height = pct + '%';
+  }
+  const avgPct = Math.round(totalPct/days7.length) || 0;
+  document.getElementById('weekly-pct').textContent = toBN(avgPct) + '%';
+}
+</script>
+
+<script type="module">
+import { auth, signOut } from '../assets/firebase.js';
+
+window.doLogout = async function() {
+  if (!confirm('লগআউট করবেন?')) return;
+  try {
+    await signOut(auth);
+    window.location.href = 'login.html';
+  } catch(e) {
+    alert('লগআউট হয়নি। আবার চেষ্টা করুন।');
+  }
+};
+</script>
+
+</body>
+</html>

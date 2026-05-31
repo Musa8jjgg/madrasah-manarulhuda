@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফি ব্যবস্থাপনা — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+<style>
+.fee-tabs{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:20px;width:fit-content}
+.fee-tab{padding:7px 18px;border-radius:7px;font-size:13px;font-weight:500;font-family:var(--fn);color:var(--text2);cursor:pointer;border:none;background:none;transition:all 0.15s}
+.fee-tab:hover{background:rgba(0,0,0,0.04)}
+.fee-tab.active{background:var(--card);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.07)}
+.fee-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.fee-stat{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:15px 17px}
+.fee-stat-num{font-size:22px;font-weight:700;font-family:var(--fe);line-height:1}
+.fee-stat-label{font-size:11.5px;color:var(--text3);font-family:var(--fn);margin-top:4px}
+.pay-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:0.5px solid var(--border)}
+.pay-row:first-child{border-top:none}
+.pay-info{display:flex;align-items:center;gap:11px}
+.pay-right{text-align:right}
+.pay-amount{font-size:13.5px;font-weight:700;font-family:var(--fe);color:var(--text)}
+.pay-date{font-size:11px;color:var(--text3);font-family:var(--fn)}
+.collect-btn{padding:5px 13px;border-radius:7px;background:var(--g);color:#fff;border:none;font-size:12px;font-weight:600;font-family:var(--fn);cursor:pointer;transition:all 0.15s}
+.collect-btn:hover{background:var(--g2)}
+.month-selector{display:flex;align-items:center;gap:8px}
+.month-btn{width:32px;height:32px;border-radius:8px;border:0.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
+.month-btn:hover{background:var(--bg)}
+.month-label{font-size:14px;font-weight:600;font-family:var(--fn);color:var(--text);min-width:130px;text-align:center}
+</style>
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+  <aside class="sidebar">
+    <div class="sb-logo"><div class="sb-mark">م</div><div><div class="sb-name bn">মানারুল হুদা</div><div class="sb-sub">ERP System</div></div></div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item" href="index.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sb-label bn">ড্যাশবোর্ড</span></a>
+    <a class="sb-item" href="students.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sb-label bn">শিক্ষার্থী</span></a>
+    <a class="sb-item" href="attendance.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="sb-label bn">উপস্থিতি</span></a>
+    <a class="sb-item active" href="fees.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sb-label bn">ফি ব্যবস্থাপনা</span></a>
+    <a class="sb-item" href="results.html"><svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label bn">ফলাফল</span></a>
+    <div class="sb-section">একাডেমিক</div>
+    <a class="sb-item" href="admission.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="sb-label bn">ভর্তি আবেদন</span></a>
+    <a class="sb-item" href="notices.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="sb-label bn">নোটিশ</span></a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div><div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div><div class="sb-urole" id="sb-userrole">--</div></div>
+        <button class="sb-logout-btn" onclick="doLogout()"><svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="erp-main">
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">ফি ব্যবস্থাপনা</div>
+        <div class="erp-page-sub bn" id="fee-page-sub">লোড হচ্ছে...</div>
+      </div>
+      <div class="topbar-right">
+        <button class="erp-btn bn" onclick="exportFeesCSV()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="erp-btn primary bn" onclick="openCollectModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          ফি আদায়
+        </button>
+      </div>
+    </div>
+
+    <div class="erp-content">
+      <!-- Stats -->
+      <div class="fee-stat-grid">
+        <div class="fee-stat"><div class="fee-stat-num" id="fs-collected" style="color:var(--green-txt)">—</div><div class="fee-stat-label bn">এই মাসে আদায়</div></div>
+        <div class="fee-stat"><div class="fee-stat-num" id="fs-due" style="color:var(--red-txt)">—</div><div class="fee-stat-label bn">মোট বকেয়া</div></div>
+        <div class="fee-stat"><div class="fee-stat-num" id="fs-students-paid" style="color:var(--blue-txt)">—</div><div class="fee-stat-label bn">পরিশোধ করেছেন</div></div>
+        <div class="fee-stat"><div class="fee-stat-num" id="fs-students-due" style="color:var(--amber-txt)">—</div><div class="fee-stat-label bn">বকেয়া আছেন</div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="fee-tabs">
+        <button class="fee-tab active bn" onclick="switchTab('dues',this)">বকেয়া তালিকা</button>
+        <button class="fee-tab bn"        onclick="switchTab('history',this)">পেমেন্ট ইতিহাস</button>
+        <button class="fee-tab bn"        onclick="switchTab('all',this)">সব শিক্ষার্থী</button>
+      </div>
+
+      <!-- Month selector -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div class="month-selector">
+          <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+          <div class="month-label bn" id="month-label">লোড হচ্ছে...</div>
+          <button class="month-btn" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="filter-bar" style="margin:0">
+          <input type="text" class="search-input bn" id="fee-search" placeholder="নাম বা রোল খুঁজুন..." oninput="renderCurrentTab()" style="max-width:220px">
+          <select class="filter-select bn" id="fee-dept-filter" onchange="renderCurrentTab()">
+            <option value="">সব বিভাগ</option>
+            <option value="হিফজ">হিফজ</option>
+            <option value="নাজেরা">নাজেরা</option>
+            <option value="একাডেমিক">একাডেমিক</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="erp-card">
+        <div class="erp-card-head">
+          <div class="erp-card-title bn" id="fee-table-title">বকেয়া তালিকা</div>
+          <div class="erp-card-sub bn" id="fee-table-sub"></div>
+        </div>
+        <div class="erp-card-body" id="fee-table-body">
+          <div style="text-align:center;padding:40px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECT FEE MODAL -->
+<div class="modal-overlay" id="collect-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title bn">ফি আদায় করুন</div>
+      <button class="modal-close" onclick="closeCollectModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label bn">শিক্ষার্থী খুঁজুন *</label>
+        <input type="text" class="form-input bn" id="collect-search" placeholder="নাম বা রোল নম্বর লিখুন..." oninput="searchStudentForFee()">
+        <div id="student-suggestions" style="margin-top:6px;max-height:160px;overflow-y:auto"></div>
+      </div>
+      <div id="selected-student-info" style="display:none;background:var(--bg);border-radius:10px;padding:14px;margin-bottom:16px">
+        <div style="font-size:14px;font-weight:700;font-family:var(--fn)" id="sel-stu-name"></div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--fn);margin-top:2px" id="sel-stu-meta"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group">
+          <label class="form-label bn">ফি ধরন *</label>
+          <select class="form-select bn" id="collect-type">
+            <option value="monthly">মাসিক বেতন</option>
+            <option value="exam">পরীক্ষার ফি</option>
+            <option value="annual">বার্ষিক ফি</option>
+            <option value="hostel">আবাসিক ফি</option>
+            <option value="other">অন্যান্য</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">পরিমাণ (৳) *</label>
+          <input type="number" class="form-input" id="collect-amount" placeholder="2000" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">মাস</label>
+          <input type="month" class="form-input" id="collect-month">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">পেমেন্ট পদ্ধতি</label>
+          <select class="form-select bn" id="collect-method">
+            <option value="cash">নগদ</option>
+            <option value="bkash">bKash</option>
+            <option value="nagad">Nagad</option>
+            <option value="bank">ব্যাংক</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label bn">নোট (ঐচ্ছিক)</label>
+        <input type="text" class="form-input bn" id="collect-note" placeholder="কোনো বিশেষ তথ্য...">
+      </div>
+      <div id="collect-error" style="display:none;background:var(--red-bg);border-radius:8px;padding:10px 14px;font-family:var(--fn);font-size:13px;color:var(--red-txt)"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="closeCollectModal()">বাতিল</button>
+      <button class="erp-btn primary bn" id="collect-save-btn" onclick="collectFee()">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        ফি সংরক্ষণ করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, addDoc, getDocs, getDoc,
+  query, where, orderBy,
+  COLLECTIONS, toBN, formatTaka, serverTimestamp
+} from '../assets/firebase.js';
+
+let allStudents   = [];
+let allFees       = [];
+let currentTab    = 'dues';
+let selectedStudent = null;
+const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const FEE_TYPE_BN = { monthly:'মাসিক বেতন', exam:'পরীক্ষার ফি', annual:'বার্ষিক ফি', hostel:'আবাসিক ফি', other:'অন্যান্য' };
+const METHOD_BN   = { cash:'নগদ', bkash:'bKash', nagad:'Nagad', bank:'ব্যাংক' };
+
+let viewDate = new Date();
+
+// ── Auth ─────────────────────────────────────────────────────
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : { name: user.email, role: 'admin' };
+  document.getElementById('sb-avatar').textContent   = (u.name||'AD').slice(0,2);
+  document.getElementById('sb-username').textContent = u.name || user.email;
+  document.getElementById('sb-userrole').textContent = u.role || 'admin';
+  updateMonthLabel();
+  await loadAll();
+});
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+function updateMonthLabel() {
+  document.getElementById('month-label').textContent = `${MONTHS_BN[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+  document.getElementById('fee-page-sub').textContent = `${MONTHS_BN[viewDate.getMonth()]} ${viewDate.getFullYear()} — ফি সারসংক্ষেপ`;
+}
+
+window.changeMonth = function(delta) {
+  viewDate.setMonth(viewDate.getMonth() + delta);
+  updateMonthLabel();
+  renderCurrentTab();
+};
+
+async function loadAll() {
+  const [stuSnap, feeSnap] = await Promise.all([
+    getDocs(query(collection(db, COLLECTIONS.STUDENTS), orderBy('name'))),
+    getDocs(query(collection(db, COLLECTIONS.FEES), orderBy('paidAt','desc')))
+  ]);
+  allStudents = stuSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  allFees     = feeSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  updateStats();
+  renderCurrentTab();
+}
+
+function updateStats() {
+  const ym = `${viewDate.getFullYear()}-${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+  const monthFees = allFees.filter(f => f.month === ym);
+  const collected = monthFees.reduce((s,f) => s + (f.amount||0), 0);
+  const paidIds   = new Set(monthFees.map(f => f.studentId));
+
+  // due = students who haven't paid this month
+  const unpaidStudents = allStudents.filter(s => !paidIds.has(s.id));
+  const totalDue = unpaidStudents.reduce((s,st) => s + (st.monthlyFee||0), 0);
+
+  document.getElementById('fs-collected').textContent    = formatTaka(collected);
+  document.getElementById('fs-due').textContent          = formatTaka(totalDue);
+  document.getElementById('fs-students-paid').textContent = toBN(paidIds.size) + ' জন';
+  document.getElementById('fs-students-due').textContent  = toBN(unpaidStudents.length) + ' জন';
+}
+
+window.renderCurrentTab = function() {
+  const search = document.getElementById('fee-search').value.trim().toLowerCase();
+  const dept   = document.getElementById('fee-dept-filter').value;
+  const ym     = `${viewDate.getFullYear()}-${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+  const monthFees  = allFees.filter(f => f.month === ym);
+  const paidIds    = new Set(monthFees.map(f => f.studentId));
+  const container  = document.getElementById('fee-table-body');
+
+  let rows = [];
+
+  if (currentTab === 'dues') {
+    document.getElementById('fee-table-title').textContent = 'বকেয়া তালিকা';
+    rows = allStudents.filter(s => {
+      const unpaid = !paidIds.has(s.id);
+      const matchQ = !search || s.name?.toLowerCase().includes(search) || s.rollNo?.toLowerCase().includes(search);
+      const matchD = !dept   || s.department?.includes(dept);
+      return unpaid && matchQ && matchD;
+    });
+    document.getElementById('fee-table-sub').textContent = `${toBN(rows.length)} জনের বকেয়া`;
+    if (rows.length === 0) {
+      container.innerHTML = `<div style="text-align:center;padding:40px"><div style="font-size:32px;margin-bottom:12px">✅</div><div style="font-family:var(--fn);color:var(--text3)">এই মাসে কোনো বকেয়া নেই</div></div>`;
+      return;
+    }
+    container.innerHTML = rows.map((s,i) => `
+      <div class="pay-row">
+        <div class="pay-info">
+          <div class="s-av ${['av-a','av-b','av-c','av-d','av-e'][i%5]}" style="border-radius:8px">${(s.name||'??').slice(0,2)}</div>
+          <div><div class="s-name bn">${s.name||'—'}</div><div class="s-meta bn">${s.department||''} · ${s.rollNo||''}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="pay-right">
+            <div class="pay-amount">${formatTaka(s.monthlyFee||0)}</div>
+            <span class="badge badge-red">বকেয়া</span>
+          </div>
+          <button class="collect-btn bn" onclick="quickCollect('${s.id}','${s.name}',${s.monthlyFee||0})">আদায় করুন</button>
+        </div>
+      </div>`).join('');
+
+  } else if (currentTab === 'history') {
+    document.getElementById('fee-table-title').textContent = 'পেমেন্ট ইতিহাস';
+    let filtered = allFees.filter(f => {
+      const matchQ = !search || f.studentName?.toLowerCase().includes(search) || f.rollNo?.toLowerCase().includes(search);
+      const matchD = !dept   || f.department?.includes(dept);
+      return matchQ && matchD;
+    });
+    document.getElementById('fee-table-sub').textContent = `${toBN(filtered.length)} টি লেনদেন`;
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text3);font-family:var(--fn)">কোনো লেনদেন পাওয়া যায়নি</div>`;
+      return;
+    }
+    container.innerHTML = filtered.slice(0,50).map((f,i) => {
+      const dt = f.paidAt?.toDate ? f.paidAt.toDate() : new Date();
+      return `<div class="pay-row">
+        <div class="pay-info">
+          <div class="s-av ${['av-a','av-b','av-c','av-d','av-e'][i%5]}" style="border-radius:8px">${(f.studentName||'??').slice(0,2)}</div>
+          <div>
+            <div class="s-name bn">${f.studentName||'—'}</div>
+            <div class="s-meta bn">${f.department||''} · ${FEE_TYPE_BN[f.feeType]||f.feeType||''}</div>
+          </div>
+        </div>
+        <div class="pay-right">
+          <div class="pay-amount">${formatTaka(f.amount||0)}</div>
+          <div class="pay-date bn">${dt.getDate()} ${MONTHS_BN[dt.getMonth()]} · ${METHOD_BN[f.method]||f.method||'নগদ'}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+  } else {
+    document.getElementById('fee-table-title').textContent = 'সব শিক্ষার্থী — ফি স্ট্যাটাস';
+    let filtered = allStudents.filter(s => {
+      const matchQ = !search || s.name?.toLowerCase().includes(search) || s.rollNo?.toLowerCase().includes(search);
+      const matchD = !dept   || s.department?.includes(dept);
+      return matchQ && matchD;
+    });
+    document.getElementById('fee-table-sub').textContent = `${toBN(filtered.length)} জন`;
+    container.innerHTML = filtered.map((s,i) => {
+      const paid   = paidIds.has(s.id);
+      return `<div class="pay-row">
+        <div class="pay-info">
+          <div class="s-av ${['av-a','av-b','av-c','av-d','av-e'][i%5]}" style="border-radius:8px">${(s.name||'??').slice(0,2)}</div>
+          <div><div class="s-name bn">${s.name||'—'}</div><div class="s-meta bn">${s.department||''} · ${s.rollNo||''}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="badge ${paid?'badge-green':'badge-amber'}">${paid?'পরিশোধিত':'বকেয়া'}</span>
+          <div class="pay-amount">${formatTaka(s.monthlyFee||0)}</div>
+          ${!paid ? `<button class="collect-btn bn" onclick="quickCollect('${s.id}','${s.name}',${s.monthlyFee||0})">আদায়</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+};
+
+window.switchTab = function(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.fee-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderCurrentTab();
+};
+
+// ── Collect fee modal ─────────────────────────────────────────
+window.openCollectModal = function() {
+  selectedStudent = null;
+  document.getElementById('collect-search').value = '';
+  document.getElementById('student-suggestions').innerHTML = '';
+  document.getElementById('selected-student-info').style.display = 'none';
+  document.getElementById('collect-amount').value = '';
+  document.getElementById('collect-note').value = '';
+  document.getElementById('collect-error').style.display = 'none';
+  const now = new Date();
+  document.getElementById('collect-month').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('collect-modal').style.display = 'flex';
+};
+
+window.quickCollect = function(id, name, amount) {
+  selectedStudent = allStudents.find(s => s.id === id);
+  document.getElementById('collect-search').value = name;
+  document.getElementById('student-suggestions').innerHTML = '';
+  document.getElementById('selected-student-info').style.display = 'block';
+  document.getElementById('sel-stu-name').textContent = selectedStudent?.name || name;
+  document.getElementById('sel-stu-meta').textContent = `${selectedStudent?.department||''} · ${selectedStudent?.rollNo||''}`;
+  document.getElementById('collect-amount').value = amount;
+  document.getElementById('collect-error').style.display = 'none';
+  const now = new Date();
+  document.getElementById('collect-month').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('collect-modal').style.display = 'flex';
+};
+
+window.closeCollectModal = function() {
+  document.getElementById('collect-modal').style.display = 'none';
+};
+
+window.searchStudentForFee = function() {
+  const q = document.getElementById('collect-search').value.trim().toLowerCase();
+  const box = document.getElementById('student-suggestions');
+  if (!q) { box.innerHTML=''; return; }
+  const matches = allStudents.filter(s =>
+    s.name?.toLowerCase().includes(q) || s.rollNo?.toLowerCase().includes(q)
+  ).slice(0,6);
+  box.innerHTML = matches.map(s => `
+    <div onclick="selectStudentForFee('${s.id}')"
+      style="padding:9px 12px;border-radius:8px;cursor:pointer;background:var(--bg);margin-bottom:4px;display:flex;align-items:center;gap:10px;transition:background 0.15s"
+      onmouseover="this.style.background='#EAF3DE'" onmouseout="this.style.background='var(--bg)'">
+      <div class="s-av av-a" style="border-radius:7px;flex-shrink:0">${(s.name||'??').slice(0,2)}</div>
+      <div><div style="font-size:13px;font-weight:600;font-family:var(--fn)">${s.name}</div>
+      <div style="font-size:11px;color:var(--text3);font-family:var(--fn)">${s.department||''} · ${s.rollNo||''}</div></div>
+    </div>`).join('');
+};
+
+window.selectStudentForFee = function(id) {
+  selectedStudent = allStudents.find(s => s.id === id);
+  if (!selectedStudent) return;
+  document.getElementById('collect-search').value = selectedStudent.name;
+  document.getElementById('student-suggestions').innerHTML = '';
+  document.getElementById('selected-student-info').style.display = 'block';
+  document.getElementById('sel-stu-name').textContent = selectedStudent.name;
+  document.getElementById('sel-stu-meta').textContent = `${selectedStudent.department||''} · ${selectedStudent.rollNo||''}`;
+  document.getElementById('collect-amount').value = selectedStudent.monthlyFee || '';
+};
+
+window.collectFee = async function() {
+  const errEl = document.getElementById('collect-error');
+  if (!selectedStudent) { errEl.style.display='block'; errEl.textContent='শিক্ষার্থী নির্বাচন করুন।'; return; }
+  const amount = parseFloat(document.getElementById('collect-amount').value);
+  if (!amount || amount <= 0) { errEl.style.display='block'; errEl.textContent='সঠিক পরিমাণ দিন।'; return; }
+
+  const btn = document.getElementById('collect-save-btn');
+  btn.disabled = true; btn.textContent = 'সংরক্ষণ হচ্ছে...';
+
+  try {
+    await addDoc(collection(db, COLLECTIONS.FEES), {
+      studentId:   selectedStudent.id,
+      studentName: selectedStudent.name,
+      rollNo:      selectedStudent.rollNo||'',
+      department:  selectedStudent.department||'',
+      feeType:     document.getElementById('collect-type').value,
+      amount,
+      month:       document.getElementById('collect-month').value,
+      method:      document.getElementById('collect-method').value,
+      note:        document.getElementById('collect-note').value.trim(),
+      status:      'paid',
+      paidAt:      serverTimestamp(),
+    });
+    closeCollectModal();
+    await loadAll();
+    showToast(`${selectedStudent.name} — ${formatTaka(amount)} আদায় সম্পন্ন ✓`);
+  } catch(e) {
+    errEl.style.display='block'; errEl.textContent='সমস্যা: ' + e.message;
+  } finally {
+    btn.disabled=false; btn.textContent='ফি সংরক্ষণ করুন';
+  }
+};
+
+window.exportFeesCSV = function() {
+  const headers = ['তারিখ','নাম','রোল','বিভাগ','ফি ধরন','পরিমাণ','মাস','পদ্ধতি'];
+  const rows = allFees.map(f => {
+    const dt = f.paidAt?.toDate ? f.paidAt.toDate() : new Date();
+    return [dt.toLocaleDateString(), f.studentName, f.rollNo, f.department, FEE_TYPE_BN[f.feeType]||f.feeType, f.amount, f.month, METHOD_BN[f.method]||f.method];
+  });
+  const csv = [headers,...rows].map(r=>r.map(c=>`"${c||''}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='fees_'+new Date().toISOString().split('T')[0]+'.csv'; a.click();
+};
+
+function showToast(msg,type='success'){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${type==='error'?'var(--red-txt)':'var(--green-txt)'};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:320px`;
+  t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+
+document.getElementById('collect-modal').addEventListener('click', function(e){ if(e.target===this) closeCollectModal(); });
+</script>
+</body>
+</html>

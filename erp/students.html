@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষার্থী — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+<style>
+.student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.student-card{background:var(--card);border:0.5px solid var(--border);border-radius:13px;padding:20px;transition:all 0.2s;cursor:pointer}
+.student-card:hover{border-color:rgba(21,94,66,0.22);box-shadow:0 4px 16px rgba(0,0,0,0.07);transform:translateY(-1px)}
+.sc-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sc-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;font-family:var(--fe);flex-shrink:0}
+.sc-name{font-size:14px;font-weight:700;color:var(--text);font-family:var(--fn)}
+.sc-roll{font-size:11.5px;color:var(--text3);font-family:var(--fe);margin-top:2px}
+.sc-divider{height:0.5px;background:var(--border);margin-bottom:12px}
+.sc-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc-info-item .label{font-size:10.5px;color:var(--text3);font-family:var(--fn);margin-bottom:2px}
+.sc-info-item .value{font-size:12.5px;color:var(--text);font-family:var(--fn);font-weight:500}
+.sc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border)}
+.sc-actions{display:flex;gap:6px}
+.sc-action-btn{width:30px;height:28px;border-radius:7px;border:0.5px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s}
+.sc-action-btn:hover{background:var(--card);border-color:rgba(0,0,0,0.15)}
+.sc-action-btn svg{width:14px;height:14px;stroke:var(--text2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc-action-btn.del:hover{background:var(--red-bg);border-color:rgba(163,45,45,0.2)}
+.sc-action-btn.del:hover svg{stroke:var(--red-txt)}
+
+/* View toggle */
+.view-toggle{display:flex;gap:4px;background:var(--bg);border-radius:9px;padding:3px}
+.vt-btn{width:32px;height:30px;border-radius:7px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.vt-btn.active{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.vt-btn svg{width:15px;height:15px;stroke:var(--text2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vt-btn.active svg{stroke:var(--g)}
+
+/* Empty state */
+.empty-state{text-align:center;padding:60px 20px}
+.empty-icon{font-size:48px;margin-bottom:16px}
+.empty-title{font-size:16px;font-weight:700;color:var(--text);font-family:var(--fn);margin-bottom:8px}
+.empty-sub{font-size:13.5px;color:var(--text3);font-family:var(--fn)}
+
+/* Detail modal extra */
+.detail-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:0.5px solid var(--border)}
+.detail-row:first-child{border-top:none}
+.detail-label{font-size:12.5px;color:var(--text3);font-family:var(--fn)}
+.detail-value{font-size:13px;font-weight:600;color:var(--text);font-family:var(--fn)}
+
+/* Stats bar */
+.students-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stu-stat{background:var(--card);border:0.5px solid var(--border);border-radius:11px;padding:14px 16px}
+.stu-stat-num{font-size:22px;font-weight:700;font-family:var(--fe);color:var(--text);line-height:1}
+.stu-stat-label{font-size:11.5px;color:var(--text3);font-family:var(--fn);margin-top:4px}
+</style>
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-mark">م</div>
+      <div><div class="sb-name bn">মানারুল হুদা</div><div class="sb-sub">ERP System</div></div>
+    </div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item" href="index.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sb-label bn">ড্যাশবোর্ড</span></a>
+    <a class="sb-item active" href="students.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="sb-label bn">শিক্ষার্থী</span></a>
+    <a class="sb-item" href="attendance.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="sb-label bn">উপস্থিতি</span></a>
+    <a class="sb-item" href="fees.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sb-label bn">ফি ব্যবস্থাপনা</span></a>
+    <a class="sb-item" href="results.html"><svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label bn">ফলাফল</span></a>
+    <div class="sb-section">একাডেমিক</div>
+    <a class="sb-item" href="admission.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="sb-label bn">ভর্তি আবেদন</span></a>
+    <a class="sb-item" href="notices.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="sb-label bn">নোটিশ</span></a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div><div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div><div class="sb-urole" id="sb-userrole">--</div></div>
+        <button class="sb-logout-btn" onclick="doLogout()"><svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="erp-main">
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">শিক্ষার্থী ব্যবস্থাপনা</div>
+        <div class="erp-page-sub bn" id="student-count-label">লোড হচ্ছে...</div>
+      </div>
+      <div class="topbar-right">
+        <button class="erp-btn primary bn" onclick="openAddModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন শিক্ষার্থী
+        </button>
+        <button class="erp-btn bn" onclick="exportCSV()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="vt-grid" onclick="setView('grid')" title="Grid view"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+          <button class="vt-btn" id="vt-list" onclick="setView('list')" title="List view"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="erp-content">
+      <!-- Stats -->
+      <div class="students-stats" id="students-stats">
+        <div class="stu-stat"><div class="stu-stat-num" id="stat-total">—</div><div class="stu-stat-label bn">মোট শিক্ষার্থী</div></div>
+        <div class="stu-stat"><div class="stu-stat-num" id="stat-hifz" style="color:var(--g3)">—</div><div class="stu-stat-label bn">হিফজ বিভাগ</div></div>
+        <div class="stu-stat"><div class="stu-stat-num" id="stat-male" style="color:var(--blue-txt)">—</div><div class="stu-stat-label bn">বালক</div></div>
+        <div class="stu-stat"><div class="stu-stat-num" id="stat-female" style="color:var(--amber-txt)">—</div><div class="stu-stat-label bn">বালিকা</div></div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <input type="text" class="search-input bn" id="search-input" placeholder="নাম বা রোল নম্বর দিয়ে খুঁজুন..." oninput="filterStudents()">
+        <select class="filter-select bn" id="dept-filter" onchange="filterStudents()">
+          <option value="">সব বিভাগ</option>
+          <option value="হিফজ">হিফজ বিভাগ</option>
+          <option value="নাজেরা">নাজেরা বিভাগ</option>
+          <option value="একাডেমিক">একাডেমিক বিভাগ</option>
+          <option value="নুরানী">নুরানী বিভাগ</option>
+        </select>
+        <select class="filter-select bn" id="gender-filter" onchange="filterStudents()">
+          <option value="">সব</option>
+          <option value="male">বালক</option>
+          <option value="female">বালিকা</option>
+        </select>
+        <select class="filter-select bn" id="type-filter" onchange="filterStudents()">
+          <option value="">আবাসিক/অনাবাসিক</option>
+          <option value="residential">আবাসিক</option>
+          <option value="non-residential">অনাবাসিক</option>
+          <option value="daycare">ডে কেয়ার</option>
+        </select>
+      </div>
+
+      <!-- Students container -->
+      <div id="students-container">
+        <div class="empty-state">
+          <div class="spinner" style="margin:0 auto 16px"></div>
+          <div class="empty-title bn">লোড হচ্ছে...</div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" style="display:none">
+        <span class="bn" id="pagination-info"></span>
+        <div class="page-btns" id="page-btns"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD / EDIT MODAL ── -->
+<div class="modal-overlay" id="student-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title bn" id="modal-title">নতুন শিক্ষার্থী যোগ করুন</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" style="max-height:65vh;overflow-y:auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label bn">পূর্ণ নাম *</label>
+          <input type="text" class="form-input bn" id="f-name" placeholder="শিক্ষার্থীর পূর্ণ নাম">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">রোল নম্বর *</label>
+          <input type="text" class="form-input" id="f-roll" placeholder="যেমন: H-012">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">বিভাগ *</label>
+          <select class="form-select bn" id="f-dept">
+            <option value="">বিভাগ বেছে নিন</option>
+            <option value="হিফজ">হিফজ বিভাগ</option>
+            <option value="নাজেরা">নাজেরা বিভাগ</option>
+            <option value="একাডেমিক">একাডেমিক বিভাগ</option>
+            <option value="নুরানী">নুরানী বিভাগ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">শ্রেণি / বর্ষ</label>
+          <input type="text" class="form-input bn" id="f-class" placeholder="যেমন: ২য় বর্ষ">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">লিঙ্গ</label>
+          <select class="form-select bn" id="f-gender">
+            <option value="male">বালক</option>
+            <option value="female">বালিকা</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">বয়স</label>
+          <input type="number" class="form-input" id="f-age" placeholder="বয়স (বছর)" min="3" max="25">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">আবাসিক ধরন</label>
+          <select class="form-select bn" id="f-type">
+            <option value="residential">আবাসিক</option>
+            <option value="non-residential">অনাবাসিক</option>
+            <option value="daycare">ডে কেয়ার</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">ভর্তির তারিখ</label>
+          <input type="date" class="form-input" id="f-admdate">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label bn">অভিভাবকের নাম *</label>
+          <input type="text" class="form-input bn" id="f-guardian" placeholder="বাবা/মায়ের নাম">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">অভিভাবকের ফোন *</label>
+          <input type="tel" class="form-input" id="f-phone" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">মাসিক বেতন (৳)</label>
+          <input type="number" class="form-input" id="f-fee" placeholder="2000" min="0">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label bn">ঠিকানা</label>
+          <input type="text" class="form-input bn" id="f-address" placeholder="গ্রাম/এলাকা, জেলা">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label bn">বিশেষ নোট (ঐচ্ছিক)</label>
+          <input type="text" class="form-input bn" id="f-note" placeholder="কোনো বিশেষ তথ্য থাকলে লিখুন">
+        </div>
+      </div>
+      <div id="form-error" style="display:none;background:var(--red-bg);border-radius:8px;padding:10px 14px;font-family:var(--fn);font-size:13px;color:var(--red-txt);margin-top:8px"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="closeModal()">বাতিল</button>
+      <button class="erp-btn primary bn" id="save-btn" onclick="saveStudent()">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        সংরক্ষণ করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DETAIL MODAL ── -->
+<div class="modal-overlay" id="detail-modal" style="display:none">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head">
+      <div class="modal-title bn" id="detail-title">শিক্ষার্থীর তথ্য</div>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body" style="max-height:70vh;overflow-y:auto"></div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="closeDetailModal()">বন্ধ করুন</button>
+      <button class="erp-btn primary bn" id="detail-edit-btn">সম্পাদনা করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM ── -->
+<div class="modal-overlay" id="delete-modal" style="display:none">
+  <div class="modal-box" style="max-width:400px">
+    <div class="modal-head">
+      <div class="modal-title bn" style="color:var(--red-txt)">শিক্ষার্থী মুছুন</div>
+      <button class="modal-close" onclick="document.getElementById('delete-modal').style.display='none'">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="bn" style="font-size:14px;color:var(--text2);line-height:1.7" id="delete-confirm-text"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="document.getElementById('delete-modal').style.display='none'">বাতিল</button>
+      <button class="erp-btn bn" style="background:var(--red-bg);color:var(--red-txt);border-color:rgba(163,45,45,0.2)" id="confirm-delete-btn">হ্যাঁ, মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, addDoc, getDocs, getDoc,
+  updateDoc, deleteDoc, query, orderBy,
+  COLLECTIONS, toBN, formatTaka, serverTimestamp
+} from '../assets/firebase.js';
+
+// ── State ────────────────────────────────────────────────────
+let allStudents   = [];
+let filtered      = [];
+let currentView   = 'grid';
+let editingId     = null;
+const PAGE_SIZE   = 20;
+let currentPage   = 1;
+
+const AVATAR_COLORS = ['av-a','av-b','av-c','av-d','av-e'];
+
+// ── Auth ─────────────────────────────────────────────────────
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : { name: user.email, role: 'admin' };
+  document.getElementById('sb-avatar').textContent   = (u.name||'AD').slice(0,2);
+  document.getElementById('sb-username').textContent = u.name || user.email;
+  document.getElementById('sb-userrole').textContent = u.role || 'admin';
+  loadStudents();
+});
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+// ── Load students ────────────────────────────────────────────
+async function loadStudents() {
+  try {
+    const snap = await getDocs(query(collection(db, COLLECTIONS.STUDENTS), orderBy('createdAt','desc')));
+    allStudents = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    updateStats();
+    filterStudents();
+  } catch(e) {
+    document.getElementById('students-container').innerHTML = `
+      <div class="empty-state"><div class="empty-icon">⚠️</div>
+      <div class="empty-title bn">লোড করতে সমস্যা হয়েছে</div>
+      <div class="empty-sub bn">${e.message}</div></div>`;
+  }
+}
+
+// ── Stats ────────────────────────────────────────────────────
+function updateStats() {
+  const total  = allStudents.length;
+  const hifz   = allStudents.filter(s => s.department?.includes('হিফজ')).length;
+  const male   = allStudents.filter(s => s.gender === 'male').length;
+  const female = allStudents.filter(s => s.gender === 'female').length;
+  document.getElementById('stat-total').textContent  = toBN(total);
+  document.getElementById('stat-hifz').textContent   = toBN(hifz);
+  document.getElementById('stat-male').textContent   = toBN(male);
+  document.getElementById('stat-female').textContent = toBN(female);
+  document.getElementById('student-count-label').textContent = `মোট ${toBN(total)} জন শিক্ষার্থী`;
+}
+
+// ── Filter ───────────────────────────────────────────────────
+window.filterStudents = function() {
+  const q      = document.getElementById('search-input').value.trim().toLowerCase();
+  const dept   = document.getElementById('dept-filter').value;
+  const gender = document.getElementById('gender-filter').value;
+  const type   = document.getElementById('type-filter').value;
+
+  filtered = allStudents.filter(s => {
+    const matchQ      = !q || s.name?.toLowerCase().includes(q) || s.rollNo?.toLowerCase().includes(q) || s.guardianPhone?.includes(q);
+    const matchDept   = !dept   || s.department?.includes(dept);
+    const matchGender = !gender || s.gender === gender;
+    const matchType   = !type   || s.residentialType === type;
+    return matchQ && matchDept && matchGender && matchType;
+  });
+
+  currentPage = 1;
+  renderStudents();
+};
+
+// ── Render ───────────────────────────────────────────────────
+function renderStudents() {
+  const container = document.getElementById('students-container');
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page  = filtered.slice(start, start + PAGE_SIZE);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">👤</div>
+        <div class="empty-title bn">কোনো শিক্ষার্থী পাওয়া যায়নি</div>
+        <div class="empty-sub bn">নতুন শিক্ষার্থী যোগ করুন অথবা অন্য keyword দিয়ে খুঁজুন</div>
+        <button class="erp-btn primary bn" style="margin-top:16px" onclick="openAddModal()">+ নতুন শিক্ষার্থী</button>
+      </div>`;
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  if (currentView === 'grid') {
+    container.innerHTML = `<div class="student-grid">${page.map(renderCard).join('')}</div>`;
+  } else {
+    container.innerHTML = renderTable(page);
+  }
+  renderPagination();
+}
+
+function renderCard(s, i) {
+  const color  = AVATAR_COLORS[i % AVATAR_COLORS.length];
+  const initials = (s.name||'??').slice(0,2);
+  const typeBadge = { residential:'badge-blue', 'non-residential':'badge-gray', daycare:'badge-amber' };
+  const typeLabel = { residential:'আবাসিক', 'non-residential':'অনাবাসিক', daycare:'ডে কেয়ার' };
+  return `
+    <div class="student-card" onclick="openDetail('${s.id}')">
+      <div class="sc-top">
+        <div class="sc-avatar ${color}">${initials}</div>
+        <div>
+          <div class="sc-name">${s.name||'—'}</div>
+          <div class="sc-roll">${s.rollNo||''} · ${s.className||''}</div>
+        </div>
+      </div>
+      <div class="sc-divider"></div>
+      <div class="sc-info">
+        <div class="sc-info-item"><div class="label bn">বিভাগ</div><div class="value bn">${s.department||'—'}</div></div>
+        <div class="sc-info-item"><div class="label bn">অভিভাবক</div><div class="value bn">${s.guardianName||'—'}</div></div>
+        <div class="sc-info-item"><div class="label bn">ফোন</div><div class="value">${s.guardianPhone||'—'}</div></div>
+        <div class="sc-info-item"><div class="label bn">মাসিক ফি</div><div class="value">${s.monthlyFee ? formatTaka(s.monthlyFee) : '—'}</div></div>
+      </div>
+      <div class="sc-footer">
+        <span class="badge ${typeBadge[s.residentialType]||'badge-gray'}">${typeLabel[s.residentialType]||'—'}</span>
+        <div class="sc-actions" onclick="event.stopPropagation()">
+          <div class="sc-action-btn" onclick="openEdit('${s.id}')" title="সম্পাদনা">
+            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div class="sc-action-btn del" onclick="confirmDelete('${s.id}','${s.name}')" title="মুছুন">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTable(students) {
+  return `
+    <div class="erp-card">
+      <table class="data-table" style="table-layout:fixed">
+        <thead><tr>
+          <th style="width:28%">শিক্ষার্থী</th>
+          <th style="width:12%">রোল</th>
+          <th style="width:16%">বিভাগ</th>
+          <th style="width:18%">অভিভাবক</th>
+          <th style="width:14%">ফোন</th>
+          <th style="width:12%">Action</th>
+        </tr></thead>
+        <tbody>
+          ${students.map((s,i) => {
+            const color = AVATAR_COLORS[i%AVATAR_COLORS.length];
+            return `<tr>
+              <td><div class="s-row"><div class="s-av ${color}" style="border-radius:8px">${(s.name||'??').slice(0,2)}</div><div><div class="s-name bn">${s.name||'—'}</div><div class="s-meta bn">${s.className||''}</div></div></div></td>
+              <td style="font-family:var(--fe);color:var(--text2)">${s.rollNo||'—'}</td>
+              <td><span class="badge badge-green">${s.department||'—'}</span></td>
+              <td style="font-family:var(--fn)">${s.guardianName||'—'}</td>
+              <td style="font-family:var(--fe)">${s.guardianPhone||'—'}</td>
+              <td>
+                <div style="display:flex;gap:5px">
+                  <div class="sc-action-btn" onclick="openEdit('${s.id}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                  <div class="sc-action-btn del" onclick="confirmDelete('${s.id}','${s.name}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div>
+                </div>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderPagination() {
+  const total = filtered.length;
+  const pages = Math.ceil(total / PAGE_SIZE);
+  const start = (currentPage-1)*PAGE_SIZE + 1;
+  const end   = Math.min(currentPage*PAGE_SIZE, total);
+  const pg    = document.getElementById('pagination');
+  const btns  = document.getElementById('page-btns');
+
+  pg.style.display = total > PAGE_SIZE ? 'flex' : 'none';
+  document.getElementById('pagination-info').textContent =
+    `${toBN(start)}–${toBN(end)} / মোট ${toBN(total)} জন`;
+
+  btns.innerHTML = '';
+  for (let i=1; i<=pages; i++) {
+    const b = document.createElement('button');
+    b.className = 'page-btn' + (i===currentPage?' active':'');
+    b.textContent = toBN(i);
+    b.onclick = () => { currentPage=i; renderStudents(); };
+    btns.appendChild(b);
+  }
+}
+
+// ── View toggle ──────────────────────────────────────────────
+window.setView = function(v) {
+  currentView = v;
+  document.getElementById('vt-grid').classList.toggle('active', v==='grid');
+  document.getElementById('vt-list').classList.toggle('active', v==='list');
+  renderStudents();
+};
+
+// ── Add modal ────────────────────────────────────────────────
+window.openAddModal = function() {
+  editingId = null;
+  document.getElementById('modal-title').textContent = 'নতুন শিক্ষার্থী যোগ করুন';
+  clearForm();
+  document.getElementById('f-admdate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('student-modal').style.display = 'flex';
+};
+
+window.closeModal = function() {
+  document.getElementById('student-modal').style.display = 'none';
+  editingId = null;
+};
+
+function clearForm() {
+  ['f-name','f-roll','f-class','f-age','f-guardian','f-phone','f-fee','f-address','f-note','f-admdate'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('f-dept').value   = '';
+  document.getElementById('f-gender').value = 'male';
+  document.getElementById('f-type').value   = 'residential';
+  document.getElementById('form-error').style.display = 'none';
+}
+
+// ── Edit modal ───────────────────────────────────────────────
+window.openEdit = async function(id) {
+  const s = allStudents.find(x => x.id===id);
+  if (!s) return;
+  editingId = id;
+  document.getElementById('modal-title').textContent = 'শিক্ষার্থীর তথ্য সম্পাদনা';
+  document.getElementById('f-name').value     = s.name||'';
+  document.getElementById('f-roll').value     = s.rollNo||'';
+  document.getElementById('f-dept').value     = s.department||'';
+  document.getElementById('f-class').value    = s.className||'';
+  document.getElementById('f-gender').value   = s.gender||'male';
+  document.getElementById('f-age').value      = s.age||'';
+  document.getElementById('f-type').value     = s.residentialType||'residential';
+  document.getElementById('f-admdate').value  = s.admissionDate||'';
+  document.getElementById('f-guardian').value = s.guardianName||'';
+  document.getElementById('f-phone').value    = s.guardianPhone||'';
+  document.getElementById('f-fee').value      = s.monthlyFee||'';
+  document.getElementById('f-address').value  = s.address||'';
+  document.getElementById('f-note').value     = s.note||'';
+  document.getElementById('form-error').style.display = 'none';
+  document.getElementById('student-modal').style.display = 'flex';
+};
+
+// ── Save ─────────────────────────────────────────────────────
+window.saveStudent = async function() {
+  const name    = document.getElementById('f-name').value.trim();
+  const roll    = document.getElementById('f-roll').value.trim();
+  const dept    = document.getElementById('f-dept').value;
+  const errEl   = document.getElementById('form-error');
+
+  if (!name || !roll || !dept) {
+    errEl.style.display = 'block';
+    errEl.textContent   = 'নাম, রোল নম্বর ও বিভাগ অবশ্যই দিতে হবে।';
+    return;
+  }
+
+  const data = {
+    name, rollNo: roll, department: dept,
+    className:       document.getElementById('f-class').value.trim(),
+    gender:          document.getElementById('f-gender').value,
+    age:             parseInt(document.getElementById('f-age').value)||0,
+    residentialType: document.getElementById('f-type').value,
+    admissionDate:   document.getElementById('f-admdate').value,
+    guardianName:    document.getElementById('f-guardian').value.trim(),
+    guardianPhone:   document.getElementById('f-phone').value.trim(),
+    monthlyFee:      parseFloat(document.getElementById('f-fee').value)||0,
+    address:         document.getElementById('f-address').value.trim(),
+    note:            document.getElementById('f-note').value.trim(),
+    updatedAt:       serverTimestamp(),
+  };
+
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true; btn.textContent = 'সংরক্ষণ হচ্ছে...';
+
+  try {
+    if (editingId) {
+      await updateDoc(doc(db, COLLECTIONS.STUDENTS, editingId), data);
+      showToast('শিক্ষার্থীর তথ্য আপডেট হয়েছে ✓');
+    } else {
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, COLLECTIONS.STUDENTS), data);
+      showToast('নতুন শিক্ষার্থী যোগ হয়েছে ✓');
+    }
+    closeModal();
+    await loadStudents();
+  } catch(e) {
+    errEl.style.display = 'block';
+    errEl.textContent   = 'সংরক্ষণ করতে সমস্যা: ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'সংরক্ষণ করুন';
+  }
+};
+
+// ── Detail modal ─────────────────────────────────────────────
+window.openDetail = function(id) {
+  const s = allStudents.find(x => x.id===id);
+  if (!s) return;
+  const color = AVATAR_COLORS[0];
+  const typeLabel = { residential:'আবাসিক', 'non-residential':'অনাবাসিক', daycare:'ডে কেয়ার' };
+  const genderLabel = { male:'বালক', female:'বালিকা' };
+
+  document.getElementById('detail-title').textContent = s.name || 'শিক্ষার্থীর তথ্য';
+  document.getElementById('detail-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div class="sc-avatar ${color}" style="width:56px;height:56px;font-size:20px;border-radius:50%">${(s.name||'??').slice(0,2)}</div>
+      <div>
+        <div style="font-size:17px;font-weight:700;font-family:var(--fn);color:var(--text)">${s.name||'—'}</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:3px">${s.rollNo||''} · ${s.department||''} · ${s.className||''}</div>
+      </div>
+    </div>
+    <div class="detail-row"><span class="detail-label bn">বিভাগ</span><span class="detail-value bn">${s.department||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">শ্রেণি/বর্ষ</span><span class="detail-value bn">${s.className||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">লিঙ্গ</span><span class="detail-value bn">${genderLabel[s.gender]||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">বয়স</span><span class="detail-value">${s.age ? toBN(s.age)+' বছর' : '—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">আবাসিক ধরন</span><span class="detail-value bn">${typeLabel[s.residentialType]||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">ভর্তির তারিখ</span><span class="detail-value">${s.admissionDate||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">অভিভাবক</span><span class="detail-value bn">${s.guardianName||'—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">অভিভাবকের ফোন</span><a href="tel:${s.guardianPhone}" style="font-size:13px;font-weight:600;color:var(--g3)">${s.guardianPhone||'—'}</a></div>
+    <div class="detail-row"><span class="detail-label bn">মাসিক বেতন</span><span class="detail-value">${s.monthlyFee ? formatTaka(s.monthlyFee) : '—'}</span></div>
+    <div class="detail-row"><span class="detail-label bn">ঠিকানা</span><span class="detail-value bn">${s.address||'—'}</span></div>
+    ${s.note ? `<div class="detail-row"><span class="detail-label bn">নোট</span><span class="detail-value bn">${s.note}</span></div>` : ''}
+  `;
+  document.getElementById('detail-edit-btn').onclick = () => { closeDetailModal(); openEdit(id); };
+  document.getElementById('detail-modal').style.display = 'flex';
+};
+
+window.closeDetailModal = function() {
+  document.getElementById('detail-modal').style.display = 'none';
+};
+
+// ── Delete ───────────────────────────────────────────────────
+window.confirmDelete = function(id, name) {
+  document.getElementById('delete-confirm-text').textContent =
+    `"${name}" কে শিক্ষার্থী তালিকা থেকে মুছে ফেলতে চান? এই কাজ ফেরানো যাবে না।`;
+  document.getElementById('confirm-delete-btn').onclick = () => doDelete(id);
+  document.getElementById('delete-modal').style.display = 'flex';
+};
+
+async function doDelete(id) {
+  try {
+    await deleteDoc(doc(db, COLLECTIONS.STUDENTS, id));
+    document.getElementById('delete-modal').style.display = 'none';
+    showToast('শিক্ষার্থী মুছে ফেলা হয়েছে');
+    await loadStudents();
+  } catch(e) {
+    showToast('মুছতে সমস্যা হয়েছে: ' + e.message, 'error');
+  }
+}
+
+// ── Export CSV ───────────────────────────────────────────────
+window.exportCSV = function() {
+  const headers = ['নাম','রোল','বিভাগ','শ্রেণি','লিঙ্গ','অভিভাবক','ফোন','মাসিক ফি','ঠিকানা'];
+  const rows = filtered.map(s => [
+    s.name, s.rollNo, s.department, s.className,
+    s.gender==='male'?'বালক':'বালিকা',
+    s.guardianName, s.guardianPhone, s.monthlyFee||0, s.address
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(c => `"${c||''}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = 'students_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+};
+
+// ── Toast ────────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const colors = { success:'var(--green-txt)', error:'var(--red-txt)', info:'var(--blue-txt)' };
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${colors[type]};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);animation:slideIn 0.3s ease;max-width:320px`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// Close modals on overlay click
+['student-modal','detail-modal','delete-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>

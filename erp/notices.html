@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নোটিশ — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+<style>
+.notice-card{background:var(--card);border:0.5px solid var(--border);border-radius:13px;padding:20px 22px;transition:all 0.2s;margin-bottom:12px}
+.notice-card:hover{border-color:rgba(21,94,66,0.18);box-shadow:0 3px 14px rgba(0,0,0,0.06)}
+.notice-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.notice-type-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;margin-right:10px}
+.notice-title{font-size:15px;font-weight:700;font-family:var(--fn);color:var(--text)}
+.notice-body{font-size:13.5px;font-family:var(--fn);color:var(--text2);line-height:1.7;margin-bottom:12px}
+.notice-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:0.5px solid var(--border)}
+.notice-meta{font-size:11.5px;color:var(--text3);font-family:var(--fn)}
+.notice-del-btn{padding:5px 12px;border-radius:7px;background:var(--red-bg);color:var(--red-txt);border:none;font-size:12px;font-family:var(--fn);cursor:pointer}
+</style>
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+  <aside class="sidebar">
+    <div class="sb-logo"><div class="sb-mark">م</div><div><div class="sb-name bn">মানারুল হুদা</div><div class="sb-sub">ERP System</div></div></div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item" href="index.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sb-label bn">ড্যাশবোর্ড</span></a>
+    <a class="sb-item" href="students.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sb-label bn">শিক্ষার্থী</span></a>
+    <a class="sb-item" href="attendance.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="sb-label bn">উপস্থিতি</span></a>
+    <a class="sb-item" href="fees.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sb-label bn">ফি ব্যবস্থাপনা</span></a>
+    <a class="sb-item" href="results.html"><svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label bn">ফলাফল</span></a>
+    <div class="sb-section">একাডেমিক</div>
+    <a class="sb-item" href="admission.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="sb-label bn">ভর্তি আবেদন</span></a>
+    <a class="sb-item active" href="notices.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="sb-label bn">নোটিশ</span></a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div><div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div><div class="sb-urole" id="sb-userrole">--</div></div>
+        <button class="sb-logout-btn" onclick="doLogout()"><svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="erp-main">
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">নোটিশ বোর্ড</div>
+        <div class="erp-page-sub bn" id="notice-sub">লোড হচ্ছে...</div>
+      </div>
+      <div class="topbar-right">
+        <button class="erp-btn primary bn" onclick="openNoticeModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন নোটিশ
+        </button>
+      </div>
+    </div>
+
+    <div class="erp-content">
+      <div class="filter-bar" style="margin-bottom:18px">
+        <select class="filter-select bn" id="notice-type-filter" onchange="renderNotices()">
+          <option value="">সব ধরন</option>
+          <option value="urgent">জরুরি</option>
+          <option value="info">তথ্য</option>
+          <option value="event">ইভেন্ট</option>
+        </select>
+      </div>
+      <div id="notices-container">
+        <div style="text-align:center;padding:60px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE MODAL -->
+<div class="modal-overlay" id="notice-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head"><div class="modal-title bn">নতুন নোটিশ প্রকাশ করুন</div><button class="modal-close" onclick="document.getElementById('notice-modal').style.display='none'">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label bn">শিরোনাম *</label><input type="text" class="form-input bn" id="n-title" placeholder="নোটিশের শিরোনাম"></div>
+      <div class="form-group"><label class="form-label bn">বিস্তারিত *</label><textarea class="form-input bn" id="n-body" rows="4" style="height:auto;padding:10px 14px;resize:vertical" placeholder="নোটিশের বিস্তারিত বিবরণ..."></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label class="form-label bn">ধরন</label>
+          <select class="form-select bn" id="n-type">
+            <option value="info">তথ্য</option>
+            <option value="urgent">জরুরি</option>
+            <option value="event">ইভেন্ট</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label bn">প্রযোজ্য</label>
+          <select class="form-select bn" id="n-target">
+            <option value="all">সবার জন্য</option>
+            <option value="students">শিক্ষার্থী</option>
+            <option value="parents">অভিভাবক</option>
+            <option value="teachers">শিক্ষক</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="erp-btn bn" onclick="document.getElementById('notice-modal').style.display='none'">বাতিল</button>
+      <button class="erp-btn primary bn" onclick="saveNotice()">প্রকাশ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, addDoc, getDocs, getDoc, deleteDoc,
+  query, orderBy, onSnapshot,
+  COLLECTIONS, toBN, serverTimestamp
+} from '../assets/firebase.js';
+
+let allNotices = [];
+const MONTHS_BN = ['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+const TYPE_INFO = {
+  urgent: { color:'#E24B4A', label:'জরুরি',  badge:'badge-red'   },
+  info:   { color:'#0F6E40', label:'তথ্য',   badge:'badge-green' },
+  event:  { color:'#BA7517', label:'ইভেন্ট', badge:'badge-amber' },
+};
+const TARGET_BN = { all:'সবার জন্য', students:'শিক্ষার্থী', parents:'অভিভাবক', teachers:'শিক্ষক' };
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : { name: user.email };
+  document.getElementById('sb-avatar').textContent   = (u.name||'AD').slice(0,2);
+  document.getElementById('sb-username').textContent = u.name || user.email;
+  document.getElementById('sb-userrole').textContent = u.role || 'admin';
+
+  // Real-time listener
+  onSnapshot(query(collection(db, COLLECTIONS.NOTICES), orderBy('createdAt','desc')), snap => {
+    allNotices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    document.getElementById('notice-sub').textContent = `মোট ${toBN(allNotices.length)} টি নোটিশ`;
+    renderNotices();
+  });
+});
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+window.renderNotices = function() {
+  const typeFilter = document.getElementById('notice-type-filter').value;
+  const filtered   = typeFilter ? allNotices.filter(n => n.type === typeFilter) : allNotices;
+  const container  = document.getElementById('notices-container');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:60px"><div style="font-size:36px;margin-bottom:14px">📢</div><div style="font-family:var(--fn);color:var(--text3);font-size:14px">কোনো নোটিশ নেই</div><button class="erp-btn primary bn" style="margin-top:16px" onclick="openNoticeModal()">+ নতুন নোটিশ দিন</button></div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(n => {
+    const dt   = n.createdAt?.toDate ? n.createdAt.toDate() : new Date();
+    const info = TYPE_INFO[n.type] || TYPE_INFO.info;
+    return `
+      <div class="notice-card">
+        <div class="notice-card-top">
+          <div style="display:flex;align-items:flex-start;gap:8px;flex:1">
+            <div class="notice-type-dot" style="background:${info.color}"></div>
+            <div>
+              <div class="notice-title">${n.title||'নোটিশ'}</div>
+              <div style="margin-top:4px;display:flex;gap:8px">
+                <span class="badge ${info.badge}">${info.label}</span>
+                <span class="badge badge-gray">${TARGET_BN[n.target]||'সবার জন্য'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="notice-body">${n.body||''}</p>
+        <div class="notice-footer">
+          <span class="notice-meta bn">${dt.getDate()} ${MONTHS_BN[dt.getMonth()]} ${dt.getFullYear()} · ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}</span>
+          <button class="notice-del-btn bn" onclick="deleteNotice('${n.id}')">মুছুন</button>
+        </div>
+      </div>`;
+  }).join('');
+};
+
+window.openNoticeModal = function() {
+  document.getElementById('n-title').value = '';
+  document.getElementById('n-body').value  = '';
+  document.getElementById('notice-modal').style.display = 'flex';
+};
+
+window.saveNotice = async function() {
+  const title = document.getElementById('n-title').value.trim();
+  const body  = document.getElementById('n-body').value.trim();
+  if (!title || !body) { showToast('শিরোনাম ও বিস্তারিত দিন','error'); return; }
+  await addDoc(collection(db, COLLECTIONS.NOTICES), {
+    title, body,
+    type:   document.getElementById('n-type').value,
+    target: document.getElementById('n-target').value,
+    createdAt: serverTimestamp(),
+  });
+  document.getElementById('notice-modal').style.display = 'none';
+  showToast('নোটিশ প্রকাশিত হয়েছে ✓');
+};
+
+window.deleteNotice = async function(id) {
+  if (!confirm('এই নোটিশটি মুছে ফেলবেন?')) return;
+  await deleteDoc(doc(db, COLLECTIONS.NOTICES, id));
+  showToast('নোটিশ মুছে ফেলা হয়েছে');
+};
+
+function showToast(msg,type='success'){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${type==='error'?'var(--red-txt)':'var(--green-txt)'};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:320px`;
+  t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+document.getElementById('notice-modal').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+</script>
+</body>
+</html>

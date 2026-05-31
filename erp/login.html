@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লগইন — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0D3B2E;--g2:#155E42;--g3:#1A7A54;
+  --gold:#C89B3C;--gold-l:#E8C06A;
+  --bg:#F4F2EC;--card:#FDFCF8;--border:rgba(0,0,0,0.08);
+  --text:#1A1916;--text2:#5A5850;--text3:#9A9890;
+  --red-bg:#FCEAEA;--red-txt:#A32D2D;
+  --green-bg:#EAF5EE;--green-txt:#0F6E40;
+  --fn:'Hind Siliguri',sans-serif;--fe:'Inter',sans-serif;
+}
+body{
+  background:var(--bg);font-family:var(--fe);
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px;
+  -webkit-font-smoothing:antialiased;
+}
+.login-wrap{width:100%;max-width:420px}
+
+/* Logo */
+.login-logo{text-align:center;margin-bottom:32px}
+.logo-mark{
+  width:64px;height:64px;border-radius:16px;
+  background:var(--g);
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--gold-l);font-size:28px;font-weight:700;
+  font-family:var(--fn);margin-bottom:14px;
+}
+.logo-name{font-size:18px;font-weight:700;color:var(--text);font-family:var(--fn)}
+.logo-sub{font-size:12px;color:var(--text3);margin-top:3px}
+
+/* Card */
+.login-card{
+  background:var(--card);
+  border:0.5px solid var(--border);
+  border-radius:20px;padding:32px 28px;
+}
+.login-title{font-size:20px;font-weight:700;color:var(--text);font-family:var(--fn);margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--text3);font-family:var(--fn);margin-bottom:28px}
+
+/* Role tabs */
+.role-tabs{display:flex;gap:6px;margin-bottom:24px;background:var(--bg);border-radius:10px;padding:4px}
+.role-tab{
+  flex:1;padding:8px;border-radius:7px;
+  font-size:12.5px;font-weight:500;font-family:var(--fn);
+  color:var(--text2);cursor:pointer;border:none;background:none;
+  transition:all 0.15s;text-align:center;
+}
+.role-tab.active{background:var(--g);color:#fff;font-weight:700}
+
+/* Form */
+.form-group{margin-bottom:16px}
+.form-label{font-size:12.5px;font-weight:600;color:var(--text2);font-family:var(--fn);margin-bottom:6px;display:block}
+.form-input{
+  width:100%;height:44px;
+  border:0.5px solid var(--border);border-radius:10px;
+  background:var(--bg);padding:0 14px;
+  font-size:14px;font-family:var(--fn);color:var(--text);
+  outline:none;transition:border-color 0.15s;
+}
+.form-input:focus{border-color:var(--g3);background:var(--card)}
+.form-input::placeholder{color:var(--text3)}
+
+.btn-login{
+  width:100%;height:46px;border-radius:10px;
+  background:var(--g);color:#fff;
+  font-size:15px;font-weight:700;font-family:var(--fn);
+  border:none;cursor:pointer;transition:all 0.2s;
+  margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-login:hover{background:var(--g2)}
+.btn-login:disabled{opacity:0.6;cursor:not-allowed}
+
+/* Error */
+.error-box{
+  background:var(--red-bg);border:0.5px solid rgba(163,45,45,0.2);
+  border-radius:9px;padding:12px 14px;
+  font-size:13px;font-family:var(--fn);color:var(--red-txt);
+  margin-bottom:16px;display:none;
+}
+
+/* Demo accounts */
+.demo-info{
+  margin-top:20px;padding-top:20px;
+  border-top:0.5px solid var(--border);
+}
+.demo-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-family:var(--fe);margin-bottom:10px}
+.demo-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-radius:8px;background:var(--bg);
+  margin-bottom:6px;cursor:pointer;transition:all 0.15s;
+}
+.demo-item:hover{background:#EAF3DE}
+.demo-role{font-size:12.5px;font-weight:600;font-family:var(--fn);color:var(--text)}
+.demo-email{font-size:11px;color:var(--text3);font-family:var(--fe)}
+.demo-fill{font-size:11px;color:var(--g3);font-family:var(--fn)}
+
+/* Spinner */
+.spinner{
+  width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin 0.7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Footer */
+.login-footer{text-align:center;margin-top:20px;font-size:12px;color:var(--text3);font-family:var(--fn)}
+.login-footer a{color:var(--g3)}
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+  <!-- Logo -->
+  <div class="login-logo">
+    <div class="logo-mark">م</div>
+    <div class="logo-name bn">মাদরাসা মানারুল হুদা</div>
+    <div class="logo-sub">ERP Management System</div>
+  </div>
+
+  <!-- Card -->
+  <div class="login-card">
+    <div class="login-title bn">স্বাগতম</div>
+    <div class="login-sub bn">আপনার অ্যাকাউন্টে লগইন করুন</div>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <button class="role-tab active bn" onclick="setRole('admin',this)">Admin</button>
+      <button class="role-tab bn"        onclick="setRole('teacher',this)">শিক্ষক</button>
+      <button class="role-tab bn"        onclick="setRole('parent',this)">অভিভাবক</button>
+    </div>
+
+    <!-- Error Box -->
+    <div class="error-box bn" id="error-box"></div>
+
+    <!-- Form -->
+    <div class="form-group">
+      <label class="form-label bn">ইমেইল</label>
+      <input type="email" class="form-input" id="email-input"
+             placeholder="আপনার ইমেইল লিখুন" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label bn">পাসওয়ার্ড</label>
+      <input type="password" class="form-input" id="pass-input"
+             placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">
+    </div>
+
+    <button class="btn-login bn" id="login-btn" onclick="window.doLogin()">
+      লগইন করুন
+    </button>
+
+    <!-- Demo accounts -->
+    <div class="demo-info">
+      <div class="demo-title">Demo Accounts (Test করুন)</div>
+      <div class="demo-item" onclick="fillDemo('admin@madrasahmanarulhuda.org','admin123')">
+        <div>
+          <div class="demo-role bn">Admin / Principal</div>
+          <div class="demo-email">admin@madrasahmanarulhuda.org</div>
+        </div>
+        <span class="demo-fill bn">→ fill</span>
+      </div>
+      <div class="demo-item" onclick="fillDemo('teacher@madrasahmanarulhuda.org','teacher123')">
+        <div>
+          <div class="demo-role bn">শিক্ষক</div>
+          <div class="demo-email">teacher@madrasahmanarulhuda.org</div>
+        </div>
+        <span class="demo-fill bn">→ fill</span>
+      </div>
+      <div class="demo-item" onclick="fillDemo('parent@madrasahmanarulhuda.org','parent123')">
+        <div>
+          <div class="demo-role bn">অভিভাবক</div>
+          <div class="demo-email">parent@madrasahmanarulhuda.org</div>
+        </div>
+        <span class="demo-fill bn">→ fill</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-footer bn">
+    ওয়েবসাইটে ফিরুন → <a href="../index.html">মানারুল হুদা হোমপেজ</a>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db, signInWithEmailAndPassword, onAuthStateChanged, doc, getDoc, COLLECTIONS, createUserWithEmailAndPassword, setDoc, serverTimestamp } from '../assets/firebase.js';
+
+// ── Login Attempt Limiter ─────────────────────────────────
+function checkLoginBlock() {
+  const data = JSON.parse(localStorage.getItem('login_attempts') || '{"count":0,"time":0}');
+  if (Date.now() - data.time > 30 * 60 * 1000) {
+    localStorage.removeItem('login_attempts'); return false;
+  }
+  return data.count >= 5;
+}
+function recordFailedAttempt() {
+  const data = JSON.parse(localStorage.getItem('login_attempts') || '{"count":0,"time":0}');
+  data.count = (data.count || 0) + 1; data.time = Date.now();
+  localStorage.setItem('login_attempts', JSON.stringify(data));
+  return data.count;
+}
+function resetLoginAttempts() { localStorage.removeItem('login_attempts'); }
+function getBlockRemaining() {
+  const data = JSON.parse(localStorage.getItem('login_attempts') || '{"count":0,"time":0}');
+  return Math.ceil((30 * 60 * 1000 - (Date.now() - data.time)) / 60000);
+}
+
+// Already logged in? redirect
+onAuthStateChanged(auth, (user) => {
+  if (user) { resetLoginAttempts(); window.location.href = 'index.html'; }
+});
+
+// Create demo accounts if not exist
+async function ensureDemoAccounts() {
+  const demos = [
+    { email: 'admin@madrasahmanarulhuda.org',   pass: 'admin123',   role: 'admin',   name: 'মো. আব্দুল্লাহ' },
+    { email: 'teacher@madrasahmanarulhuda.org', pass: 'teacher123', role: 'teacher', name: 'উস্তাদ হানিফ' },
+    { email: 'parent@madrasahmanarulhuda.org',  pass: 'parent123',  role: 'parent',  name: 'করিম হোসেন' },
+  ];
+  for (const d of demos) {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, d.email, d.pass);
+      await setDoc(doc(db, COLLECTIONS.USERS, cred.user.uid), {
+        name: d.name, email: d.email, role: d.role,
+        createdAt: serverTimestamp()
+      });
+      await auth.signOut();
+    } catch(e) {
+      // Already exists — ok
+    }
+  }
+}
+ensureDemoAccounts();
+
+// Login
+window.doLogin = async function() {
+  const email = document.getElementById('email-input').value.trim();
+  const pass  = document.getElementById('pass-input').value;
+  const btn   = document.getElementById('login-btn');
+  const err   = document.getElementById('error-box');
+
+  // ── Block Check ──────────────────────────────────────────
+  if (checkLoginBlock()) {
+    err.style.display = 'block';
+    err.textContent = 'অনেক বার ভুল password। ' + getBlockRemaining() + ' মিনিট পর চেষ্টা করুন।';
+    return;
+  }
+
+  if (!email || !pass) {
+    err.style.display = 'block';
+    err.textContent = 'ইমেইল ও পাসওয়ার্ড দিন।';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div>';
+  err.style.display = 'none';
+
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    resetLoginAttempts();
+
+    // Get role — error হলেও default admin দিয়ে চলবে
+    let role = 'admin';
+    try {
+      const userDoc = await getDoc(doc(db, COLLECTIONS.USERS, cred.user.uid));
+      if (userDoc.exists()) {
+        role = userDoc.data().role || 'admin';
+      } else {
+        // users collection-এ নেই — Firebase-এ create করি
+        await setDoc(doc(db, COLLECTIONS.USERS, cred.user.uid), {
+          name: email.split('@')[0],
+          email: email,
+          role: email.includes('parent') ? 'parent' : 
+                email.includes('teacher') ? 'teacher' : 'admin',
+          createdAt: serverTimestamp()
+        });
+        role = email.includes('parent') ? 'parent' :
+               email.includes('teacher') ? 'teacher' : 'admin';
+      }
+    } catch(roleErr) {
+      // Role check fail হলে email দিয়ে guess করি
+      role = email.includes('parent') ? 'parent' :
+             email.includes('teacher') ? 'teacher' : 'admin';
+    }
+
+    // Redirect based on role
+    if (role === 'parent') {
+      window.location.href = 'parent.html';
+    } else {
+      window.location.href = 'index.html';
+    }
+  } catch(e) {
+    if (e.code === 'auth/invalid-credential' || 
+        e.code === 'auth/wrong-password' ||
+        e.code === 'auth/user-not-found') {
+      const attempts = recordFailedAttempt();
+      const remaining = 5 - attempts;
+      err.textContent = remaining <= 0
+        ? 'অনেক বার ভুল password। ৩০ মিনিট block।'
+        : 'ইমেইল বা পাসওয়ার্ড সঠিক নয়। আরও ' + remaining + ' বার সুযোগ।';
+    } else {
+      err.textContent = 'সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+    }
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = 'লগইন করুন';
+  }
+};
+
+// Enter key
+document.getElementById('pass-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') window.doLogin();
+});
+
+window.setRole = function(role, el) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+};
+
+window.fillDemo = function(email, pass) {
+  document.getElementById('email-input').value = email;
+  document.getElementById('pass-input').value  = pass;
+};
+</script>
+</body>
+</html>

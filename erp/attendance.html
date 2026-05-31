@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>উপস্থিতি — মানারুল হুদা ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/erp-style.css">
+<style>
+.att-header-bar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.att-date-picker{height:40px;border:0.5px solid var(--border);border-radius:9px;background:var(--card);padding:0 14px;font-size:13.5px;font-family:var(--fe);color:var(--text);outline:none;cursor:pointer}
+.att-date-picker:focus{border-color:var(--g3)}
+
+/* Bulk action bar */
+.bulk-bar{
+  background:var(--g-dark,#0D3B2E);border-radius:10px;
+  padding:12px 18px;display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;
+}
+.bulk-bar-text{font-size:13.5px;color:rgba(255,255,255,0.85);font-family:var(--fn)}
+.bulk-btns{display:flex;gap:8px}
+.bulk-btn{padding:7px 16px;border-radius:8px;font-size:12.5px;font-weight:600;font-family:var(--fn);border:none;cursor:pointer;transition:all 0.15s}
+.bulk-present{background:var(--green-bg);color:var(--green-txt)}
+.bulk-absent {background:var(--red-bg);  color:var(--red-txt)}
+.bulk-late   {background:var(--amber-bg);color:var(--amber-txt)}
+
+/* Attendance row */
+.att-row{
+  display:grid;grid-template-columns:40px 1fr 100px 160px 180px;
+  align-items:center;gap:12px;
+  padding:10px 0;border-top:0.5px solid var(--border);
+}
+.att-row:first-child{border-top:none}
+.att-row.header{padding-bottom:8px;border-top:none}
+.att-row-header-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;font-family:var(--fe)}
+
+/* Checkbox */
+.att-check{width:16px;height:16px;cursor:pointer;accent-color:var(--g-mid,#155E42)}
+
+/* Status buttons */
+.att-status-group{display:flex;gap:5px}
+.att-s-btn{
+  flex:1;height:30px;border-radius:7px;
+  border:0.5px solid var(--border);background:var(--bg);
+  cursor:pointer;font-size:12px;font-weight:600;font-family:var(--fn);
+  transition:all 0.15s;white-space:nowrap;
+}
+.att-s-btn:hover{border-color:rgba(0,0,0,0.15)}
+.att-s-btn.present.active{background:var(--green-bg);border-color:rgba(15,110,64,0.25);color:var(--green-txt)}
+.att-s-btn.absent.active {background:var(--red-bg);  border-color:rgba(163,45,45,0.2);color:var(--red-txt)}
+.att-s-btn.late.active   {background:var(--amber-bg);border-color:rgba(122,79,10,0.2);color:var(--amber-txt)}
+
+/* Note input */
+.att-note-input{
+  height:30px;border:0.5px solid var(--border);
+  border-radius:7px;background:var(--bg);
+  padding:0 10px;font-size:12.5px;font-family:var(--fn);
+  color:var(--text);outline:none;width:100%;
+}
+.att-note-input:focus{border-color:var(--g3)}
+
+/* Summary sticky bar */
+.att-summary-bar{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:11px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:10px;
+}
+.att-sum-counts{display:flex;gap:20px}
+.att-sum-item{display:flex;align-items:center;gap:7px;font-size:13px;font-family:var(--fn)}
+.att-sum-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* Save button fixed */
+.save-bar{
+  position:sticky;bottom:0;
+  background:var(--card);border-top:0.5px solid var(--border);
+  padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 -24px -24px;z-index:10;
+}
+.save-progress{
+  height:4px;background:var(--bg);
+  border-radius:2px;flex:1;margin:0 16px;overflow:hidden;
+}
+.save-progress-fill{height:100%;background:var(--green-txt);border-radius:2px;transition:width 0.3s}
+</style>
+</head>
+<body class="erp-body">
+<div class="erp-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo"><div class="sb-mark">م</div><div><div class="sb-name bn">মানারুল হুদা</div><div class="sb-sub">ERP System</div></div></div>
+    <div class="sb-section">প্রধান মেনু</div>
+    <a class="sb-item" href="index.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sb-label bn">ড্যাশবোর্ড</span></a>
+    <a class="sb-item" href="students.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sb-label bn">শিক্ষার্থী</span></a>
+    <a class="sb-item active" href="attendance.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="sb-label bn">উপস্থিতি</span></a>
+    <a class="sb-item" href="fees.html"><svg class="sb-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sb-label bn">ফি ব্যবস্থাপনা</span></a>
+    <a class="sb-item" href="results.html"><svg class="sb-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label bn">ফলাফল</span></a>
+    <div class="sb-section">একাডেমিক</div>
+    <a class="sb-item" href="admission.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="sb-label bn">ভর্তি আবেদন</span></a>
+    <a class="sb-item" href="notices.html"><svg class="sb-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="sb-label bn">নোটিশ</span></a>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">--</div>
+        <div><div class="sb-uname bn" id="sb-username">লোড হচ্ছে</div><div class="sb-urole" id="sb-userrole">--</div></div>
+        <button class="sb-logout-btn" onclick="doLogout()"><svg style="width:15px;height:15px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="erp-main">
+    <div class="erp-topbar">
+      <div>
+        <div class="erp-page-title bn">উপস্থিতি ব্যবস্থাপনা</div>
+        <div class="erp-page-sub bn" id="att-page-sub">আজকের উপস্থিতি</div>
+      </div>
+      <div class="topbar-right">
+        <button class="erp-btn bn" onclick="exportAttendanceCSV()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="erp-btn primary bn" onclick="saveAllAttendance()" id="save-top-btn">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          সংরক্ষণ করুন
+        </button>
+      </div>
+    </div>
+
+    <div class="erp-content">
+
+      <!-- Header controls -->
+      <div class="att-header-bar">
+        <input type="date" class="att-date-picker" id="att-date" onchange="loadAttendance()">
+        <select class="filter-select bn" id="att-dept-filter" onchange="filterAndRender()">
+          <option value="">সব বিভাগ</option>
+          <option value="হিফজ">হিফজ বিভাগ</option>
+          <option value="নাজেরা">নাজেরা বিভাগ</option>
+          <option value="একাডেমিক">একাডেমিক বিভাগ</option>
+          <option value="নুরানী">নুরানী বিভাগ</option>
+        </select>
+        <input type="text" class="search-input bn" id="att-search" placeholder="নাম বা রোল খুঁজুন..." oninput="filterAndRender()" style="max-width:220px">
+      </div>
+
+      <!-- Summary bar -->
+      <div class="att-summary-bar">
+        <div class="att-sum-counts">
+          <div class="att-sum-item"><div class="att-sum-dot" style="background:var(--green-txt)"></div><span class="bn">উপস্থিত: <strong id="count-present">০</strong></span></div>
+          <div class="att-sum-item"><div class="att-sum-dot" style="background:#E24B4A"></div><span class="bn">অনুপস্থিত: <strong id="count-absent">০</strong></span></div>
+          <div class="att-sum-item"><div class="att-sum-dot" style="background:#BA7517"></div><span class="bn">দেরিতে: <strong id="count-late">০</strong></span></div>
+          <div class="att-sum-item"><div class="att-sum-dot" style="background:var(--border)"></div><span class="bn">বাকি: <strong id="count-pending">০</strong></span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="background:var(--bg);border-radius:6px;height:6px;width:140px;overflow:hidden">
+            <div id="att-progress-fill" style="height:100%;background:var(--green-txt);border-radius:6px;width:0%;transition:width 0.3s"></div>
+          </div>
+          <span style="font-size:12.5px;font-weight:700;color:var(--green-txt);font-family:var(--fe)" id="att-pct">০%</span>
+        </div>
+      </div>
+
+      <!-- Bulk actions -->
+      <div class="bulk-bar" id="bulk-bar" style="display:none">
+        <span class="bulk-bar-text bn" id="bulk-count-text">০ জন নির্বাচিত</span>
+        <div class="bulk-btns">
+          <button class="bulk-btn bulk-present bn" onclick="bulkSet('present')">✓ সবাই উপস্থিত</button>
+          <button class="bulk-btn bulk-absent  bn" onclick="bulkSet('absent')">✗ সবাই অনুপস্থিত</button>
+          <button class="bulk-btn bulk-late    bn" onclick="bulkSet('late')">⏰ সবাই দেরিতে</button>
+        </div>
+      </div>
+
+      <!-- Attendance table -->
+      <div class="erp-card" style="margin-bottom:80px">
+        <div class="erp-card-head">
+          <div>
+            <div class="erp-card-title bn" id="att-table-title">শিক্ষার্থী তালিকা</div>
+            <div class="erp-card-sub bn" id="att-table-sub"></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-family:var(--fn);cursor:pointer;color:var(--text2)">
+            <input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)" style="accent-color:var(--g-mid)">
+            সব নির্বাচন
+          </label>
+        </div>
+
+        <!-- Table header -->
+        <div style="padding:0 18px">
+          <div class="att-row header">
+            <div></div>
+            <div class="att-row-header-label">শিক্ষার্থী</div>
+            <div class="att-row-header-label">রোল</div>
+            <div class="att-row-header-label">উপস্থিতি</div>
+            <div class="att-row-header-label">নোট (ঐচ্ছিক)</div>
+          </div>
+        </div>
+
+        <div id="att-list" style="padding:0 18px 16px">
+          <div style="text-align:center;padding:40px;color:var(--text3);font-family:var(--fn)">লোড হচ্ছে...</div>
+        </div>
+      </div>
+
+      <!-- Sticky save bar -->
+      <div class="save-bar">
+        <span class="bn" style="font-size:13px;color:var(--text3)" id="save-status-text">পরিবর্তন হলে সংরক্ষণ করুন</span>
+        <div class="save-progress">
+          <div class="save-progress-fill" id="save-progress-fill" style="width:0%"></div>
+        </div>
+        <button class="erp-btn primary bn" onclick="saveAllAttendance()" id="save-bottom-btn">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+          উপস্থিতি সংরক্ষণ করুন
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth, db, onAuthStateChanged, signOut,
+  collection, doc, addDoc, getDocs, getDoc,
+  setDoc, query, where, orderBy,
+  COLLECTIONS, toBN, todayDate, serverTimestamp
+} from '../assets/firebase.js';
+
+// ── State ────────────────────────────────────────────────────
+let allStudents    = [];
+let filteredList   = [];
+let attendanceMap  = {};  // studentId → { status, note }
+let selectedIds    = new Set();
+let hasChanges     = false;
+const AVATAR_COLORS = ['av-a','av-b','av-c','av-d','av-e'];
+
+// ── Auth ─────────────────────────────────────────────────────
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  const uDoc = await getDoc(doc(db, COLLECTIONS.USERS, user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : { name: user.email, role: 'admin' };
+  document.getElementById('sb-avatar').textContent   = (u.name||'AD').slice(0,2);
+  document.getElementById('sb-username').textContent = u.name || user.email;
+  document.getElementById('sb-userrole').textContent = u.role || 'admin';
+  // Set today's date
+  document.getElementById('att-date').value = todayDate();
+  await loadStudents();
+  await loadAttendance();
+});
+
+window.doLogout = async () => { await signOut(auth); window.location.href = 'login.html'; };
+
+// ── Load students ────────────────────────────────────────────
+async function loadStudents() {
+  const snap = await getDocs(query(collection(db, COLLECTIONS.STUDENTS), orderBy('department')));
+  allStudents = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+// ── Load attendance for selected date ────────────────────────
+window.loadAttendance = async function() {
+  const date = document.getElementById('att-date').value;
+  document.getElementById('att-page-sub').textContent = `উপস্থিতি — ${date}`;
+
+  // Load existing attendance records for this date
+  attendanceMap = {};
+  const snap = await getDocs(
+    query(collection(db, COLLECTIONS.ATTENDANCE), where('date','==',date))
+  );
+  snap.docs.forEach(d => {
+    const data = d.data();
+    attendanceMap[data.studentId] = { docId: d.id, status: data.status, note: data.note||'' };
+  });
+
+  hasChanges = false;
+  filterAndRender();
+};
+
+// ── Filter and render ────────────────────────────────────────
+window.filterAndRender = function() {
+  const dept   = document.getElementById('att-dept-filter').value;
+  const search = document.getElementById('att-search').value.trim().toLowerCase();
+
+  filteredList = allStudents.filter(s => {
+    const matchDept = !dept   || s.department?.includes(dept);
+    const matchQ    = !search || s.name?.toLowerCase().includes(search) || s.rollNo?.toLowerCase().includes(search);
+    return matchDept && matchQ;
+  });
+
+  document.getElementById('att-table-title').textContent = dept ? `${dept} — শিক্ষার্থী তালিকা` : 'সব শিক্ষার্থী';
+  document.getElementById('att-table-sub').textContent   = `${toBN(filteredList.length)} জন`;
+  renderList();
+  updateCounts();
+};
+
+// ── Render list ──────────────────────────────────────────────
+function renderList() {
+  const container = document.getElementById('att-list');
+  if (filteredList.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text3);font-family:var(--fn)">কোনো শিক্ষার্থী পাওয়া যায়নি</div>`;
+    return;
+  }
+  container.innerHTML = filteredList.map((s, i) => {
+    const color    = AVATAR_COLORS[i % AVATAR_COLORS.length];
+    const att      = attendanceMap[s.id] || {};
+    const status   = att.status || '';
+    const note     = att.note   || '';
+    const checked  = selectedIds.has(s.id) ? 'checked' : '';
+    return `
+      <div class="att-row" id="row-${s.id}">
+        <input type="checkbox" class="att-check" id="chk-${s.id}" ${checked}
+          onchange="toggleSelect('${s.id}',this.checked)">
+        <div class="s-row">
+          <div class="s-av ${color}">${(s.name||'??').slice(0,2)}</div>
+          <div>
+            <div class="s-name bn">${s.name||'—'}</div>
+            <div class="s-meta bn">${s.department||''} · ${s.className||''}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);font-family:var(--fe)">${s.rollNo||'—'}</div>
+        <div class="att-status-group">
+          <button class="att-s-btn present ${status==='present'?'active':''}" onclick="setStatus('${s.id}','present',this)">✓ উপস্থিত</button>
+          <button class="att-s-btn absent  ${status==='absent' ?'active':''}" onclick="setStatus('${s.id}','absent', this)">✗ অনুপস্থিত</button>
+          <button class="att-s-btn late    ${status==='late'   ?'active':''}" onclick="setStatus('${s.id}','late',   this)">⏰ দেরিতে</button>
+        </div>
+        <input type="text" class="att-note-input bn" value="${note}"
+          placeholder="কারণ লিখুন..."
+          onchange="setNote('${s.id}',this.value)">
+      </div>`;
+  }).join('');
+}
+
+// ── Set status ───────────────────────────────────────────────
+window.setStatus = function(studentId, status, btnEl) {
+  // Update attendanceMap
+  if (!attendanceMap[studentId]) attendanceMap[studentId] = { status:'', note:'' };
+  attendanceMap[studentId].status = status;
+  hasChanges = true;
+
+  // Update buttons in the row
+  const row = document.getElementById('row-' + studentId);
+  row.querySelectorAll('.att-s-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+
+  updateCounts();
+  document.getElementById('save-status-text').textContent = 'পরিবর্তন হয়েছে — সংরক্ষণ করুন';
+  document.getElementById('save-status-text').style.color = 'var(--amber-txt)';
+};
+
+window.setNote = function(studentId, note) {
+  if (!attendanceMap[studentId]) attendanceMap[studentId] = { status:'', note:'' };
+  attendanceMap[studentId].note = note;
+  hasChanges = true;
+};
+
+// ── Counts ───────────────────────────────────────────────────
+function updateCounts() {
+  let present=0, absent=0, late=0, pending=0;
+  allStudents.forEach(s => {
+    const st = attendanceMap[s.id]?.status;
+    if (st === 'present') present++;
+    else if (st === 'absent') absent++;
+    else if (st === 'late') late++;
+    else pending++;
+  });
+  const total   = allStudents.length || 1;
+  const marked  = present + absent + late;
+  const pct     = Math.round((present / total) * 100);
+  const progPct = Math.round((marked / total) * 100);
+
+  document.getElementById('count-present').textContent = toBN(present);
+  document.getElementById('count-absent').textContent  = toBN(absent);
+  document.getElementById('count-late').textContent    = toBN(late);
+  document.getElementById('count-pending').textContent = toBN(pending);
+  document.getElementById('att-pct').textContent       = toBN(pct) + '%';
+  document.getElementById('att-progress-fill').style.width = progPct + '%';
+  document.getElementById('save-progress-fill').style.width = progPct + '%';
+}
+
+// ── Select / bulk ────────────────────────────────────────────
+window.toggleSelect = function(id, checked) {
+  if (checked) selectedIds.add(id); else selectedIds.delete(id);
+  const bulkBar = document.getElementById('bulk-bar');
+  bulkBar.style.display = selectedIds.size > 0 ? 'flex' : 'none';
+  document.getElementById('bulk-count-text').textContent = toBN(selectedIds.size) + ' জন নির্বাচিত';
+};
+
+window.toggleSelectAll = function(checked) {
+  selectedIds.clear();
+  if (checked) filteredList.forEach(s => selectedIds.add(s.id));
+  document.getElementById('bulk-bar').style.display = checked ? 'flex' : 'none';
+  document.getElementById('bulk-count-text').textContent = toBN(selectedIds.size) + ' জন নির্বাচিত';
+  // Re-render to update checkboxes
+  renderList();
+  // Re-apply selections
+  if (checked) filteredList.forEach(s => {
+    const chk = document.getElementById('chk-' + s.id);
+    if (chk) chk.checked = true;
+  });
+};
+
+window.bulkSet = function(status) {
+  selectedIds.forEach(id => {
+    if (!attendanceMap[id]) attendanceMap[id] = { status:'', note:'' };
+    attendanceMap[id].status = status;
+  });
+  hasChanges = true;
+  renderList();
+  updateCounts();
+  // Restore checkboxes
+  selectedIds.forEach(id => {
+    const chk = document.getElementById('chk-' + id);
+    if (chk) chk.checked = true;
+  });
+  document.getElementById('save-status-text').textContent = 'পরিবর্তন হয়েছে — সংরক্ষণ করুন';
+  document.getElementById('save-status-text').style.color = 'var(--amber-txt)';
+};
+
+// ── Save to Firebase ─────────────────────────────────────────
+window.saveAllAttendance = async function() {
+  const date     = document.getElementById('att-date').value;
+  const saveBtns = document.querySelectorAll('#save-top-btn, #save-bottom-btn');
+  saveBtns.forEach(b => { b.disabled=true; b.textContent='সংরক্ষণ হচ্ছে...'; });
+
+  try {
+    const promises = allStudents.map(s => {
+      const att    = attendanceMap[s.id];
+      if (!att || !att.status) return Promise.resolve();
+      const data = {
+        studentId:    s.id,
+        studentName:  s.name,
+        rollNo:       s.rollNo||'',
+        department:   s.department||'',
+        date,
+        status:       att.status,
+        note:         att.note||'',
+        savedAt:      serverTimestamp(),
+      };
+      // Unique doc id: date_studentId
+      const docId = `${date}_${s.id}`;
+      return setDoc(doc(db, COLLECTIONS.ATTENDANCE, docId), data);
+    });
+
+    await Promise.all(promises);
+    hasChanges = false;
+    document.getElementById('save-status-text').textContent = `✓ ${date} তারিখের উপস্থিতি সংরক্ষিত হয়েছে`;
+    document.getElementById('save-status-text').style.color = 'var(--green-txt)';
+    showToast(`${toBN(date.split('-').reverse().join('/'))} তারিখের উপস্থিতি সংরক্ষিত হয়েছে ✓`);
+  } catch(e) {
+    showToast('সংরক্ষণে সমস্যা: ' + e.message, 'error');
+  } finally {
+    saveBtns.forEach(b => {
+      b.disabled = false;
+      b.innerHTML = `<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg> উপস্থিতি সংরক্ষণ করুন`;
+    });
+  }
+};
+
+// ── Export ───────────────────────────────────────────────────
+window.exportAttendanceCSV = function() {
+  const date = document.getElementById('att-date').value;
+  const headers = ['তারিখ','নাম','রোল','বিভাগ','শ্রেণি','উপস্থিতি','নোট'];
+  const statusLabel = { present:'উপস্থিত', absent:'অনুপস্থিত', late:'দেরিতে', '':'নেই' };
+  const rows = allStudents.map(s => [
+    date, s.name, s.rollNo, s.department, s.className,
+    statusLabel[attendanceMap[s.id]?.status||''],
+    attendanceMap[s.id]?.note||''
+  ]);
+  const csv = [headers,...rows].map(r => r.map(c=>`"${c||''}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = `attendance_${date}.csv`;
+  a.click();
+};
+
+// ── Toast ────────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const colors = { success:'var(--green-txt)', error:'var(--red-txt)' };
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:80px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${colors[type]};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:320px`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// Warn before leaving with unsaved changes
+window.addEventListener('beforeunload', e => {
+  if (hasChanges) { e.preventDefault(); e.returnValue = ''; }
+});
+</script>
+</body>
+</html>

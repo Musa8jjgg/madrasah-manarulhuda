@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homepage Admin Panel — মানারুল হুদা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0D3B2E;--g2:#155E42;--g3:#1A7A54;
+  --gold:#C89B3C;--gold-l:#E8C06A;
+  --bg:#F4F2EC;--card:#FDFCF8;--border:rgba(0,0,0,0.08);
+  --text:#1A1916;--text2:#5A5850;--text3:#9A9890;
+  --green-bg:#EAF5EE;--green-txt:#0F6E40;
+  --red-bg:#FCEAEA;--red-txt:#A32D2D;
+  --amber-bg:#FEF3DC;--amber-txt:#7A4F0A;
+  --blue-bg:#E8F1FB;--blue-txt:#0C447C;
+  --fn:'Hind Siliguri',sans-serif;--fe:'Inter',sans-serif;
+}
+body{background:var(--bg);font-family:var(--fe);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+.bn{font-family:var(--fn)}
+a{text-decoration:none;color:inherit}
+
+.topbar{background:var(--g);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.tb-left{display:flex;align-items:center;gap:12px}
+.tb-mark{width:36px;height:36px;border-radius:9px;background:rgba(200,155,60,0.18);display:flex;align-items:center;justify-content:center;color:var(--gold-l);font-size:17px;font-weight:700;font-family:var(--fn);overflow:hidden}
+.tb-mark img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.tb-title{font-size:15px;font-weight:700;color:#fff;font-family:var(--fn)}
+.tb-sub{font-size:11px;color:rgba(255,255,255,0.4)}
+.tb-right{display:flex;gap:8px}
+.tb-btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;font-family:var(--fn);border:none;cursor:pointer;display:flex;align-items:center;gap:5px}
+.tb-outline{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);border:0.5px solid rgba(255,255,255,0.15)}
+.tb-primary{background:var(--gold);color:#1A1300}
+
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 60px)}
+
+.side-menu{background:var(--card);border-right:0.5px solid var(--border);padding:16px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.menu-section{padding:14px 18px 5px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-family:var(--fe)}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:13.5px;font-family:var(--fn);color:var(--text2);border-right:2px solid transparent;transition:all 0.15s}
+.menu-item:hover{background:var(--bg);color:var(--text)}
+.menu-item.active{background:rgba(13,59,46,0.06);color:var(--g);font-weight:700;border-right-color:var(--g)}
+.menu-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;opacity:0.7}
+.menu-item.active svg{opacity:1}
+.menu-badge{margin-left:auto;background:var(--gold);color:#1A1300;font-size:9px;font-weight:700;font-family:var(--fe);padding:2px 7px;border-radius:20px}
+
+.content{padding:28px 32px;max-width:860px}
+.panel{display:none}
+.panel.active{display:block}
+
+.sec-card{background:var(--card);border:0.5px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:18px}
+.sec-head{padding:16px 20px;border-bottom:0.5px solid var(--border)}
+.sec-title{font-size:14px;font-weight:700;font-family:var(--fn);color:var(--text)}
+.sec-sub{font-size:12px;color:var(--text3);font-family:var(--fn);margin-top:2px}
+.sec-body{padding:20px}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+.form-label{font-size:12.5px;font-weight:600;color:var(--text2);font-family:var(--fn);margin-bottom:6px;display:block}
+.form-hint{font-size:11px;color:var(--text3);font-family:var(--fn);margin-top:4px}
+.form-input{width:100%;height:42px;border:0.5px solid var(--border);border-radius:9px;background:var(--bg);padding:0 14px;font-size:13.5px;font-family:var(--fn);color:var(--text);outline:none;transition:border-color 0.15s}
+.form-input:focus{border-color:var(--g3);background:var(--card)}
+.form-textarea{width:100%;min-height:80px;border:0.5px solid var(--border);border-radius:9px;background:var(--bg);padding:10px 14px;font-size:13.5px;font-family:var(--fn);color:var(--text);outline:none;resize:vertical;line-height:1.6}
+.form-textarea:focus{border-color:var(--g3);background:var(--card)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3)}
+.form-select{width:100%;height:42px;border:0.5px solid var(--border);border-radius:9px;background:var(--bg);padding:0 14px;font-size:13.5px;font-family:var(--fn);color:var(--text);outline:none;cursor:pointer}
+
+.save-btn{background:var(--g);color:#fff;padding:11px 24px;border-radius:9px;font-size:14px;font-weight:700;font-family:var(--fn);border:none;cursor:pointer;display:flex;align-items:center;gap:7px;margin-top:4px;transition:all 0.2s}
+.save-btn:hover{background:var(--g2)}
+.save-btn:disabled{opacity:0.6;cursor:not-allowed}
+.save-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.dyn-row{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.dyn-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dyn-title{font-size:13px;font-weight:700;font-family:var(--fn)}
+.dyn-remove{background:var(--red-bg);color:var(--red-txt);border:none;border-radius:7px;padding:5px 12px;font-size:12px;font-family:var(--fn);cursor:pointer}
+.add-btn{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;border:0.5px dashed rgba(21,94,66,0.4);background:var(--green-bg);color:var(--green-txt);font-size:13px;font-family:var(--fn);cursor:pointer;font-weight:600;margin-top:4px}
+
+.preview-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green-txt);font-size:11.5px;font-family:var(--fn);padding:5px 13px;border-radius:20px;margin-bottom:18px}
+
+/* ── BRANDING SPECIFIC ── */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.theme-card{border:2px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;text-align:center;position:relative}
+.theme-card:hover{border-color:rgba(0,0,0,0.2);transform:translateY(-1px)}
+.theme-card.selected{border-color:var(--g);box-shadow:0 0 0 3px rgba(13,59,46,0.1)}
+.theme-card.selected::after{content:'✓';position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--fe)}
+.theme-preview{display:flex;gap:4px;justify-content:center;margin-bottom:10px}
+.theme-swatch{width:28px;height:28px;border-radius:6px}
+.theme-name{font-size:12.5px;font-weight:600;font-family:var(--fn);color:var(--text)}
+.theme-desc{font-size:11px;color:var(--text3);font-family:var(--fn);margin-top:2px}
+
+.color-picker-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border-radius:10px;margin-bottom:10px}
+.color-picker-label{font-size:13px;font-family:var(--fn);color:var(--text);flex:1}
+.color-input-wrap{display:flex;align-items:center;gap:8px}
+.color-picker-input{width:42px;height:36px;border:0.5px solid var(--border);border-radius:8px;cursor:pointer;padding:2px;background:var(--card)}
+.color-hex-input{width:90px;height:36px;border:0.5px solid var(--border);border-radius:8px;background:var(--card);padding:0 10px;font-size:13px;font-family:var(--fe);color:var(--text);outline:none;text-transform:uppercase}
+.color-hex-input:focus{border-color:var(--g3)}
+
+.logo-preview-box{width:72px;height:72px;border-radius:14px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg);font-size:28px;font-family:var(--fn);color:var(--text3)}
+.logo-preview-box img{width:100%;height:100%;object-fit:cover}
+.logo-preview-box.has-logo{border-color:var(--g3)}
+
+.live-preview{background:var(--g);border-radius:12px;padding:20px;margin-bottom:18px;display:flex;align-items:center;gap:16px}
+.lp-mark{width:44px;height:44px;border-radius:11px;background:rgba(200,155,60,0.18);display:flex;align-items:center;justify-content:center;color:var(--gold-l);font-size:20px;font-weight:700;font-family:var(--fn);overflow:hidden;flex-shrink:0;border:0.5px solid rgba(200,155,60,0.25)}
+.lp-mark img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.lp-name{font-size:15px;font-weight:700;color:#fff;font-family:var(--fn)}
+.lp-sub{font-size:11px;color:rgba(255,255,255,0.4)}
+.lp-btn{margin-left:auto;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;font-family:var(--fn);border:none;cursor:pointer}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite}
+</style>
+</head>
+<body style="visibility:hidden">
+
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-mark" id="tb-mark">م</div>
+    <div>
+      <div class="tb-title bn" id="tb-title">Homepage Admin Panel</div>
+      <div class="tb-sub" id="tb-sub">লোড হচ্ছে...</div>
+    </div>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn tb-primary bn" onclick="saveCurrentPanel()">সংরক্ষণ করুন</button>
+    <a href="../index.html" target="_blank" class="tb-btn tb-outline bn">← Live দেখুন</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="side-menu">
+    <div class="menu-section">🎨 ব্র্যান্ডিং</div>
+    <div class="menu-item active bn" onclick="show('branding',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      লোগো ও রঙ
+      <span class="menu-badge">নতুন</span>
+    </div>
+    <div class="menu-section">মূল তথ্য</div>
+    <div class="menu-item bn" onclick="show('basic',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      প্রতিষ্ঠানের তথ্য
+    </div>
+    <div class="menu-item bn" onclick="show('hero',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+      Hero Section
+    </div>
+    <div class="menu-item bn" onclick="show('stats',this)">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      পরিসংখ্যান
+    </div>
+    <div class="menu-section">কন্টেন্ট</div>
+    <div class="menu-item bn" onclick="show('about',this)">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      পরিচিতি / About
+    </div>
+    <div class="menu-item bn" onclick="show('programs',this)">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      শিক্ষাক্রম
+    </div>
+    <div class="menu-item bn" onclick="show('why',this)">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      কেন আমরা
+    </div>
+    <div class="menu-item bn" onclick="show('hifz',this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      হিফজ Achievement
+    </div>
+    <div class="menu-item bn" onclick="show('teachers',this)">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      শিক্ষকমণ্ডলী
+    </div>
+    <div class="menu-item bn" onclick="show('activities',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      কার্যক্রম
+    </div>
+    <div class="menu-item bn" onclick="show('gallery',this)">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      গ্যালারি
+    </div>
+    <div class="menu-item bn" onclick="show('recent',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      সাম্প্রতিক কার্যক্রম
+    </div>
+    <div class="menu-item bn" onclick="show('testimonials',this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      অভিভাবক মতামত
+    </div>
+    <div class="menu-item bn" onclick="show('faq',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      FAQ
+    </div>
+    <div class="menu-item bn" onclick="show('calendar',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      বার্ষিক ক্যালেন্ডার
+    </div>
+    <div class="menu-section">যোগাযোগ</div>
+    <div class="menu-item bn" onclick="show('contact',this)">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      যোগাযোগের তথ্য
+    </div>
+    <div class="menu-item bn" onclick="show('notice',this)">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+      ভর্তি নোটিশ
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ BRANDING PANEL ══ -->
+    <div class="panel active" id="panel-branding">
+      <div class="preview-badge bn">✦ লোগো ও রঙ — পুরো ওয়েবসাইটে apply হবে</div>
+
+      <!-- Live Preview -->
+      <div class="live-preview" id="live-preview-bar">
+        <div class="lp-mark" id="lp-mark">م</div>
+        <div>
+          <div class="lp-name bn" id="lp-name">মাদরাসা মানারুল হুদা</div>
+          <div class="lp-sub">Live Preview</div>
+        </div>
+        <button class="lp-btn" id="lp-btn" style="background:var(--gold);color:#1A1300">ভর্তি হোন</button>
+      </div>
+
+      <!-- Logo Section -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">লোগো সেটআপ</div>
+          <div class="sec-sub bn">ছবি URL দিন অথবা Text/Arabic letter ব্যবহার করুন</div>
+        </div>
+        <div class="sec-body">
+          <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:20px">
+            <div class="logo-preview-box" id="logo-preview-box">م</div>
+            <div style="flex:1">
+              <div class="form-group" style="margin-bottom:14px">
+                <label class="form-label bn">লোগো ছবির URL</label>
+                <input class="form-input" id="logo-url" placeholder="https://i.ibb.co/... অথবা Google Drive link" oninput="updateLogoPreview()">
+                <div class="form-hint bn">Imgbb.com-এ ছবি upload করে direct link দিন। PNG বা JPG।</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                <div style="height:0.5px;flex:1;background:var(--border)"></div>
+                <span style="font-size:12px;color:var(--text3);font-family:var(--fn)">অথবা</span>
+                <div style="height:0.5px;flex:1;background:var(--border)"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label bn">Text Logo (Arabic/Bangla অক্ষর)</label>
+                <input class="form-input" id="logo-letter" placeholder="م" maxlength="3" style="font-size:24px;text-align:center;width:80px" oninput="updateLogoPreview()">
+                <div class="form-hint bn">লোগো ছবি না থাকলে এই অক্ষর দেখাবে</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imgbb Guide -->
+          <div style="background:var(--blue-bg);border-radius:10px;padding:14px 16px">
+            <div style="font-size:13px;font-weight:700;color:var(--blue-txt);font-family:var(--fn);margin-bottom:8px">📸 কীভাবে লোগো URL পাবেন</div>
+            <div style="font-size:12.5px;color:var(--blue-txt);font-family:var(--fn);line-height:1.8">
+              ১. imgbb.com-এ যান → লোগো ছবি upload করুন<br>
+              ২. Upload হলে "Direct Link" copy করুন<br>
+              ৩. উপরের URL box-এ paste করুন<br>
+              <span style="opacity:0.7">অথবা Google Drive → Share → "Anyone with link" → link copy করুন</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset Themes -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">Preset Themes — এক ক্লিকে বদলান</div>
+          <div class="sec-sub bn">একটা theme বেছে নিন, তারপর চাইলে custom রঙ দিয়ে adjust করুন</div>
+        </div>
+        <div class="sec-body">
+          <div class="theme-grid" id="theme-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Colors -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">Custom রঙ — নিজের মতো বদলান</div>
+          <div class="sec-sub bn">Preset theme বেছে নিলে এখানে automatically ভরে যাবে। চাইলে adjust করুন।</div>
+        </div>
+        <div class="sec-body">
+          <div id="color-pickers">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn bn" id="branding-save-btn" onclick="saveBranding()">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        ব্র্যান্ডিং সংরক্ষণ করুন
+      </button>
+    </div>
+
+
+    <!-- ══ ABOUT PANEL ══ -->
+    <div class="panel" id="panel-about">
+      <div class="preview-badge bn">✦ পরিচিতি Section — Stats Bar-এর পরে দেখাবে</div>
+
+      <!-- Image -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">প্রতিষ্ঠানের ছবি</div>
+          <div class="sec-sub bn">মাদরাসার সামনের গেট, ভবন বা ক্লাসরুমের ছবি দিন</div>
+        </div>
+        <div class="sec-body">
+          <div style="display:flex;gap:20px;align-items:flex-start">
+            <div id="about-img-preview" style="width:120px;height:90px;border-radius:12px;background:var(--bg);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;overflow:hidden">🕌</div>
+            <div style="flex:1">
+              <div class="form-group" style="margin-bottom:12px">
+                <label class="form-label bn">ছবির URL *</label>
+                <input class="form-input" id="ab-img" placeholder="https://i.ibb.co/..." oninput="previewAboutImg()">
+                <div class="form-hint bn">Imgbb.com থেকে Direct link দিন</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <label class="form-label bn">Badge সংখ্যা</label>
+                  <input class="form-input" id="ab-badge-num" placeholder="১০+" style="font-size:20px;text-align:center">
+                </div>
+                <div>
+                  <label class="form-label bn">Badge লেবেল</label>
+                  <input class="form-input bn" id="ab-badge-text" placeholder="বছরের অভিজ্ঞতা">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">পরিচিতির লেখা</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div class="full">
+              <label class="form-label bn">Arabic আয়াত (উপরে ছোট)</label>
+              <input class="form-input" id="ab-arabic" placeholder="وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ">
+            </div>
+            <div class="full">
+              <label class="form-label bn">শিরোনাম</label>
+              <input class="form-input bn" id="ab-title" placeholder="আমরা গড়ে তুলছি আলোকিত প্রজন্ম">
+              <div class="form-hint bn">সোনালি রঙে দেখাতে চাইলে: আলোকিত &lt;span&gt;প্রজন্ম&lt;/span&gt;</div>
+            </div>
+            <div class="full">
+              <label class="form-label bn">বিবরণ (৩-৫ লাইন)</label>
+              <textarea class="form-textarea bn" id="ab-desc" rows="4" placeholder="মাদরাসা মানারুল হুদা ২০১৫ সালে গাজীপুরে প্রতিষ্ঠিত হয়..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">বৈশিষ্ট্য (৩টি পয়েন্ট)</div>
+          <div class="sec-sub bn">ডান দিকে ছোট ছোট feature point দেখাবে</div>
+        </div>
+        <div class="sec-body" id="about-features-editor"></div>
+      </div>
+
+      <!-- Founder -->
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">মুহতামিম / প্রিন্সিপালের বার্তা</div>
+          <div class="sec-sub bn">নিচে quote card হিসেবে দেখাবে</div>
+        </div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div>
+              <label class="form-label bn">নাম *</label>
+              <input class="form-input bn" id="ab-founder-name" placeholder="মাওলানা আব্দুল হামিদ">
+            </div>
+            <div>
+              <label class="form-label bn">পদবি</label>
+              <input class="form-input bn" id="ab-founder-role" placeholder="মুহতামিম, মানারুল হুদা">
+            </div>
+            <div>
+              <label class="form-label bn">Avatar অক্ষর (ছবি না থাকলে)</label>
+              <input class="form-input" id="ab-founder-av" placeholder="মু" maxlength="2" style="text-align:center;font-size:18px">
+            </div>
+            <div>
+              <label class="form-label bn">ছবির URL (ঐচ্ছিক)</label>
+              <input type="url" class="form-input" id="ab-founder-img" placeholder="https://i.ibb.co/...">
+            </div>
+            <div class="full">
+              <label class="form-label bn">উদ্ধৃতি / বার্তা</label>
+              <textarea class="form-textarea bn" id="ab-founder-quote" rows="2" placeholder="আমাদের লক্ষ্য শুধু আলেম তৈরি নয়..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-btn bn" onclick="save('about')">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        সংরক্ষণ করুন
+      </button>
+    </div>
+
+
+    <!-- ══ GALLERY PANEL ══ -->
+    <div class="panel" id="panel-gallery">
+      <div class="preview-badge bn">✦ গ্যালারি — মাদরাসার ছবি</div>
+      <div class="sec-card">
+        <div class="sec-head">
+          <div class="sec-title bn">ছবির তালিকা</div>
+          <div class="sec-sub bn">Imgbb.com থেকে Direct link দিন। সর্বোচ্চ ১২টি ছবি।</div>
+        </div>
+        <div class="sec-body">
+          <div id="gallery-editor"></div>
+          <button class="add-btn bn" onclick="addGalleryImg()">+ ছবি যোগ করুন</button>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('gallery')">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        সংরক্ষণ করুন
+      </button>
+    </div>
+
+    <!-- ══ BASIC ══ -->
+    <div class="panel" id="panel-basic">
+      <div class="preview-badge bn">✦ প্রতিষ্ঠানের মূল তথ্য</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">নাম ও পরিচয়</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div><label class="form-label bn">মাদরাসার নাম (বাংলা) *</label><input class="form-input bn" id="b-name-bn" placeholder="মাদরাসা মানারুল হুদা"></div>
+            <div><label class="form-label bn">Madrasah Name (English)</label><input class="form-input" id="b-name-en" placeholder="Madrasah Manarul Huda"></div>
+            <div><label class="form-label bn">অবস্থান</label><input class="form-input bn" id="b-location" placeholder="গাজীপুর, ঢাকা"></div>
+            <div><label class="form-label bn">প্রতিষ্ঠার সাল</label><input class="form-input" id="b-established" placeholder="২০১৫"></div>
+            <div class="full"><label class="form-label bn">ট্যাগলাইন</label><input class="form-input bn" id="b-tagline" placeholder="দ্বীন ও দুনিয়ার সুষম শিক্ষায়..."></div>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('basic')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ HERO ══ -->
+    <div class="panel" id="panel-hero">
+      <div class="preview-badge bn">✦ Hero Section</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">Hero-র লেখা</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div class="full" style="background:var(--blue-bg);border-radius:10px;padding:14px 16px;margin-bottom:4px">
+              <label class="form-label bn" style="color:var(--blue-txt)">🖼️ Hero Background ছবি (ঐচ্ছিক)</label>
+              <input class="form-input" id="h-bg-img" placeholder="https://i.ibb.co/... (Imgbb Direct Link)" style="margin-top:6px">
+              <div class="form-hint bn" style="color:var(--blue-txt)">মাদরাসার সুন্দর ছবি দিলে Hero section-এ dim background হিসেবে দেখাবে</div>
+            </div>
+            <div><label class="form-label bn">লাইন ১</label><input class="form-input bn" id="h-l1" placeholder="দ্বীন ও দুনিয়ার"></div>
+            <div><label class="form-label bn">হাইলাইট লাইন (সোনালি)</label><input class="form-input bn" id="h-l2" placeholder="সুষম শিক্ষায়"></div>
+            <div><label class="form-label bn">লাইন ৩</label><input class="form-input bn" id="h-l3" placeholder="সন্তানকে গড়ুন"></div>
+            <div><label class="form-label bn">Arabic Bismillah</label><input class="form-input" id="h-arabic"></div>
+            <div class="full"><label class="form-label bn">বিবরণ</label><textarea class="form-textarea bn" id="h-desc" rows="2"></textarea></div>
+            <div><label class="form-label bn">বাটন ১</label><input class="form-input bn" id="h-btn1"></div>
+            <div><label class="form-label bn">বাটন ২</label><input class="form-input bn" id="h-btn2"></div>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('hero')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ STATS ══ -->
+    <div class="panel" id="panel-stats">
+      <div class="preview-badge bn">✦ পরিসংখ্যান বার</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">৪টি পরিসংখ্যান</div></div>
+        <div class="sec-body" id="stats-editor"></div>
+      </div>
+      <button class="save-btn bn" onclick="save('stats')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ PROGRAMS ══ -->
+    <div class="panel" id="panel-programs">
+      <div class="preview-badge bn">✦ শিক্ষাক্রম কার্ড</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">প্রোগ্রাম / বিভাগ</div></div>
+        <div class="sec-body"><div id="programs-editor"></div><button class="add-btn bn" onclick="addProg()">+ প্রোগ্রাম যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('programs')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ WHY ══ -->
+    <div class="panel" id="panel-why">
+      <div class="preview-badge bn">✦ কেন আমরা Section</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">কারণগুলো</div></div>
+        <div class="sec-body" id="why-editor"></div>
+      </div>
+      <button class="save-btn bn" onclick="save('why')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ HIFZ ══ -->
+    <div class="panel" id="panel-hifz">
+      <div class="preview-badge bn">✦ হিফজ Achievement</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">মোট হাফিজ</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div><label class="form-label bn">মোট সংখ্যা</label><input class="form-input" id="hifz-total" placeholder="৪৫"></div>
+            <div><label class="form-label bn">লেবেল</label><input class="form-input bn" id="hifz-label" placeholder="জন হাফিজুল কুরআন..."></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">বছরওয়ারি মাইলস্টোন</div></div>
+        <div class="sec-body"><div id="hifz-milestones"></div><button class="add-btn bn" onclick="addHM()">+ বছর যোগ করুন</button></div>
+      </div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">সম্প্রতি হিফজ সম্পন্নকারী</div></div>
+        <div class="sec-body"><div id="hifz-recent"></div><button class="add-btn bn" onclick="addHR()">+ নাম যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('hifz')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ TEACHERS ══ -->
+    <div class="panel" id="panel-teachers">
+      <div class="preview-badge bn">✦ শিক্ষকমণ্ডলী</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">শিক্ষক তালিকা</div></div>
+        <div class="sec-body"><div id="teachers-editor"></div><button class="add-btn bn" onclick="addTeacher()">+ শিক্ষক যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('teachers')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ ACTIVITIES ══ -->
+    <div class="panel" id="panel-activities">
+      <div class="preview-badge bn">✦ কার্যক্রম chips</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">কার্যক্রম তালিকা</div></div>
+        <div class="sec-body">
+          <div id="act-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+          <div style="display:flex;gap:10px">
+            <input class="form-input" id="new-act-emoji" placeholder="🎤" style="width:60px;text-align:center;font-size:20px">
+            <input class="form-input bn" id="new-act-name" placeholder="কার্যক্রমের নাম" style="flex:1">
+            <button onclick="addActivity()" style="padding:0 16px;height:42px;border-radius:9px;background:var(--g);color:#fff;font-size:13px;font-family:var(--fn);font-weight:600;border:none;cursor:pointer">+ যোগ</button>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('activities')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ RECENT ══ -->
+    <div class="panel" id="panel-recent">
+      <div class="preview-badge bn">✦ সাম্প্রতিক কার্যক্রম</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">ইভেন্ট কার্ড</div></div>
+        <div class="sec-body"><div id="recent-editor"></div><button class="add-btn bn" onclick="addRecent()">+ কার্যক্রম যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('recent_activities')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <div class="panel" id="panel-testimonials">
+      <div class="preview-badge bn">✦ অভিভাবক মতামত</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">মন্তব্য</div></div>
+        <div class="sec-body"><div id="testi-editor"></div><button class="add-btn bn" onclick="addTesti()">+ মন্তব্য যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('testimonials')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ FAQ ══ -->
+    <div class="panel" id="panel-faq">
+      <div class="preview-badge bn">✦ FAQ</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">প্রশ্ন ও উত্তর</div></div>
+        <div class="sec-body"><div id="faq-editor"></div><button class="add-btn bn" onclick="addFaq()">+ প্রশ্ন যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('faq')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ CALENDAR ══ -->
+    <div class="panel" id="panel-calendar">
+      <div class="preview-badge bn">✦ বার্ষিক ক্যালেন্ডার</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">মাসওয়ারি ইভেন্ট</div></div>
+        <div class="sec-body"><div id="calendar-editor"></div><button class="add-btn bn" onclick="addCalMonth()">+ মাস যোগ করুন</button></div>
+      </div>
+      <button class="save-btn bn" onclick="save('calendar')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ CONTACT ══ -->
+    <div class="panel" id="panel-contact">
+      <div class="preview-badge bn">✦ যোগাযোগের তথ্য</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">যোগাযোগ</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div><label class="form-label bn">ফোন *</label><input class="form-input" id="c-phone" placeholder="+880 1901 638670"></div>
+            <div><label class="form-label bn">ইমেইল</label><input type="email" class="form-input" id="c-email"></div>
+            <div><label class="form-label bn">WhatsApp (সংখ্যা)</label><input class="form-input" id="c-whatsapp" placeholder="8801901638670"></div>
+            <div><label class="form-label bn">অফিস সময়</label><input class="form-input bn" id="c-hours"></div>
+            <div class="full"><label class="form-label bn">ঠিকানা</label><input class="form-input bn" id="c-address"></div>
+            <div><label class="form-label bn">Facebook URL</label><input type="url" class="form-input" id="c-facebook"></div>
+            <div><label class="form-label bn">YouTube URL</label><input type="url" class="form-input" id="c-youtube"></div>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('contact')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- ══ NOTICE ══ -->
+    <div class="panel" id="panel-notice">
+      <div class="preview-badge bn">✦ ভর্তি নোটিশ (Alert Bar)</div>
+      <div class="sec-card">
+        <div class="sec-head"><div class="sec-title bn">Alert Bar</div></div>
+        <div class="sec-body">
+          <div class="field-grid">
+            <div class="full"><label class="form-label bn">নোটিশের লেখা</label><input class="form-input bn" id="an-text"></div>
+            <div><label class="form-label bn">বাটনের লেখা</label><input class="form-input bn" id="an-btn" placeholder="আজই আবেদন করুন →"></div>
+            <div><label class="form-label bn">বাটনের Link</label><input class="form-input" id="an-link" placeholder="erp/admission.html"></div>
+          </div>
+        </div>
+      </div>
+      <button class="save-btn bn" onclick="save('admission_notice')"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন</button>
+    </div>
+
+  </div><!-- content -->
+</div><!-- layout -->
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyCDqo6CM8m_SDOfSgDEbnFOSqjsi8zdjws",
+  authDomain:"madrasah-manarul-huda.firebaseapp.com",
+  projectId:"madrasah-manarul-huda",
+  storageBucket:"madrasah-manarul-huda.firebasestorage.app",
+  messagingSenderId:"361447434826",
+  appId:"1:361447434826:web:a5713edba7df2c57dc14b3"
+};
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
+const auth = getAuth(app);
+
+// ── PRESET THEMES ────────────────────────────────────────────
+const THEMES = [
+  { id:'islamic-green', name:'Islamic Green', desc:'ঐতিহ্যবাহী ইসলামি সবুজ', primary:'#0D3B2E', primary_mid:'#155E42', primary_light:'#1A7A54', accent:'#C89B3C', accent_light:'#E8C06A' },
+  { id:'royal-blue',    name:'Royal Blue',    desc:'আলিয়া মাদরাসা স্টাইল',   primary:'#1A3A6B', primary_mid:'#1E4F9A', primary_light:'#2563C4', accent:'#E8C06A', accent_light:'#F5D78A' },
+  { id:'deep-teal',     name:'Deep Teal',     desc:'আধুনিক ইসলামিক',          primary:'#0F3D3E', primary_mid:'#1A5C5E', primary_light:'#237B7D', accent:'#D4A853', accent_light:'#E8C47A' },
+  { id:'earthy-brown',  name:'Earthy Brown',  desc:'কওমি ঐতিহ্য',             primary:'#3D2B1F', primary_mid:'#5C3D28', primary_light:'#7A5235', accent:'#C89B3C', accent_light:'#E8C06A' },
+  { id:'deep-purple',   name:'Deep Purple',   desc:'প্রিমিয়াম ও আধুনিক',     primary:'#2D1B5E', primary_mid:'#3D2580', primary_light:'#4F32A3', accent:'#E8C06A', accent_light:'#F5D78A' },
+  { id:'elegant-dark',  name:'Elegant Dark',  desc:'সর্বোচ্চ প্রিমিয়াম',     primary:'#1A1A2E', primary_mid:'#16213E', primary_light:'#0F3460', accent:'#E8C06A', accent_light:'#F5D78A' },
+];
+
+const COLOR_FIELDS = [
+  { key:'primary',       label:'প্রধান রঙ (Navbar, Hero, Sidebar)',   hint:'সবচেয়ে গাঢ়' },
+  { key:'primary_mid',   label:'মাঝারি রঙ (Hover, Button)',           hint:'একটু হালকা' },
+  { key:'primary_light', label:'হালকা রঙ (Icons, Accents)',           hint:'সবচেয়ে হালকা' },
+  { key:'accent',        label:'Accent রঙ (CTA Button, Gold)',         hint:'বাটন ও হাইলাইট' },
+  { key:'accent_light',  label:'হালকা Accent (Text on dark bg)',      hint:'' },
+];
+
+// ── DEFAULTS ─────────────────────────────────────────────────
+const DEF = {
+  branding: { logo_url:'', logo_letter:'م', theme_id:'islamic-green', primary:'#0D3B2E', primary_mid:'#155E42', primary_light:'#1A7A54', accent:'#C89B3C', accent_light:'#E8C06A' },
+  about: {
+    image_url: '',
+    badge_num: '১০+',
+    badge_text: 'বছরের অভিজ্ঞতা',
+    arabic: 'وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ',
+    title: 'আমরা গড়ে তুলছি<br><span>আলোকিত প্রজন্ম</span>',
+    desc: 'মাদরাসা মানারুল হুদা ২০১৫ সালে গাজীপুরে প্রতিষ্ঠিত হয়। কুরআন-সুন্নাহর আলোয় দ্বীন ও দুনিয়ার সুষম শিক্ষায় আলোকিত প্রজন্ম গড়ে তোলাই আমাদের লক্ষ্য। এখানে শিক্ষার্থীরা হিফজুল কুরআনের পাশাপাশি আরবি, ইংরেজি ও আধুনিক জ্ঞানে দক্ষ হয়ে ওঠে।',
+    features: [
+      { icon:'📖', title:'কুরআন ভিত্তিক শিক্ষা', desc:'হিফজ, নাজেরা ও তাজবিদে বিশেষজ্ঞ শিক্ষকমণ্ডলী' },
+      { icon:'🌍', title:'আরবি কথোপকথনের পরিবেশ', desc:'দৈনন্দিন জীবনে আরবি ভাষা চর্চার বিশেষ কার্যক্রম' },
+      { icon:'🎓', title:'আধুনিক একাডেমিক শিক্ষা', desc:'জাতীয় পাঠ্যক্রমের সাথে ইসলামি শিক্ষার সমন্বয়' },
+    ],
+    founder_name: 'মাওলানা আব্দুল হামিদ',
+    founder_role: 'মুহতামিম, মাদরাসা মানারুল হুদা',
+    founder_av: 'মু',
+    founder_img: '',
+    founder_quote: '"আমাদের লক্ষ্য শুধু আলেম তৈরি নয় — আমরা চাই প্রতিটি শিক্ষার্থী দ্বীন ও দুনিয়ায় সফল হোক।"',
+  },
+  basic: { name_bn:'মাদরাসা মানারুল হুদা', name_en:'Madrasah Manarul Huda', logo_letter:'م', location:'গাজীপুর, ঢাকা, বাংলাদেশ', tagline:'দ্বীন ও দুনিয়ার সুষম শিক্ষায় আলোকিত প্রজন্ম গড়ার লক্ষ্যে প্রতিষ্ঠিত।' },
+  hero: { line1:'দ্বীন ও দুনিয়ার', line2:'সুষম শিক্ষায়', line3:'সন্তানকে গড়ুন', arabic:'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ', desc:'কুরআন-সুন্নাহ ভিত্তিক শিক্ষার পাশাপাশি আরবি, ইংরেজি, গণিত ও আধুনিক জ্ঞানে দক্ষ আলোকিত প্রজন্ম তৈরির লক্ষ্যে।', btn1:'📝 ভর্তির আবেদন করুন →', btn2:'▶ ভিডিও দেখুন' },
+  stats:[{number:'৫০০+',label:'সক্রিয় শিক্ষার্থী'},{number:'৩৫+',label:'অভিজ্ঞ শিক্ষক'},{number:'১০+',label:'বছরের অভিজ্ঞতা'},{number:'৯৮%',label:'অভিভাবক সন্তুষ্টি'}],
+  programs:[{icon:'📖',title:'হিফজুল কুরআন',desc:'সম্পূর্ণ কুরআন মুখস্থ করার পরিপূর্ণ কোর্স',age:'৪–১৫ বছর'},{icon:'📚',title:'নাজেরা বিভাগ',desc:'সহীহ তিলাওয়াত ও তাজবিদ শিক্ষা',age:'৪–১২ বছর'},{icon:'🔤',title:'আরবি ভাষা কোর্স',desc:'কথ্য আরবি ও ব্যাকরণ',age:'সকল বয়স'},{icon:'🎒',title:'একাডেমিক বিভাগ',desc:'জাতীয় পাঠ্যক্রম ও ইসলামি শিক্ষার সমন্বয়',age:'১ম–৮ম শ্রেণি'}],
+  why:[{icon:'☀️',title:'দ্বীন + দুনিয়ার পরিপূর্ণ শিক্ষা',desc:'কুরআন-হাদিসের জ্ঞানের পাশাপাশি ইংরেজি, গণিত ও প্রযুক্তিতে দক্ষ করে তোলা হয়।',featured:true},{icon:'🗣️',title:'আরবি কথোপকথনের পরিবেশ',desc:'শ্রেণিকক্ষ থেকে মাঠ পর্যন্ত আরবিতে কথা বলার অনুশীলন।',featured:false},{icon:'🎓',title:'অভিজ্ঞ শিক্ষকমণ্ডলী',desc:'দেশের শীর্ষ দারুল উলুম থেকে প্রশিক্ষিত শিক্ষকগণ।',featured:false},{icon:'🏡',title:'নিরাপদ পরিবেশ',desc:'আবাসিক, ডে-কেয়ার ও সার্বক্ষণিক নিরাপত্তা।',featured:false},{icon:'📊',title:'ডিজিটাল অভিভাবক পোর্টাল',desc:'অ্যাপে উপস্থিতি, ফলাফল ও ফি — সবসময় আপডেট।',featured:false}],
+  hifz:{ total:'৪৫', label:'জন হাফিজুল কুরআন তৈরি হয়েছেন', milestones:[{year:'২০২৫',count:8},{year:'২০২৪',count:9},{year:'২০২৩',count:7},{year:'২০২২',count:6}], recent:[{name:'আব্দুর রহমান',year:'২০২৫'},{name:'ফাতিমা বেগম',year:'২০২৫'},{name:'মারিয়াম সুলতানা',year:'২০২৪'},{name:'ওমর ফারুক',year:'২০২৪'}] },
+  teachers:[{name:'মাওলানা আব্দুল হামিদ',role:'প্রধান শিক্ষক ও হিফজ বিভাগ',edu:'দারুল উলুম দেওবন্দ, ভারত',avatar:''},{name:'হাফেজ মো. ইউসুফ',role:'হিফজ বিভাগ',edu:'দারুল উলুম মদিনা',avatar:''},{name:'উস্তাদ আরিফুল ইসলাম',role:'আরবি ভাষা বিভাগ',edu:'ইসলামি বিশ্ববিদ্যালয়, মদিনা',avatar:''},{name:'মাওলানা ইব্রাহিম',role:'একাডেমিক বিভাগ',edu:'ঢাকা বিশ্ববিদ্যালয়',avatar:''}],
+  activities:[{emoji:'🎤',name:'বক্তৃতা প্রতিযোগিতা'},{emoji:'🕌',name:'আজান প্রশিক্ষণ'},{emoji:'📜',name:'তিলাওয়াত'},{emoji:'🌍',name:'আরবি কথোপকথন'},{emoji:'⚽',name:'খেলাধুলা'},{emoji:'🏆',name:'জাতীয় প্রতিযোগিতা'},{emoji:'💻',name:'প্রযুক্তি ক্লাব'}],
+  recent_activities:[{title:'জাতীয় তিলাওয়াত প্রতিযোগিতায় প্রথম স্থান',date:'মে ২০২৬',type:'পুরস্কার',desc:'আমাদের শিক্ষার্থী প্রথম স্থান অধিকার করেছে।',image:''},{title:'বার্ষিক হিফজ সমাপনী অনুষ্ঠান',date:'এপ্রিল ২০২৬',type:'অনুষ্ঠান',desc:'এই বছর ৮ জন শিক্ষার্থী হিফজ সম্পন্ন করেছেন।',image:''},{title:'আরবি বক্তৃতা প্রতিযোগিতা',date:'মার্চ ২০২৬',type:'প্রতিযোগিতা',desc:'বিভাগীয় পর্যায়ে দ্বিতীয় স্থান অর্জন।',image:''}],
+  testimonials:[{text:'আমার ছেলে এখানে ভর্তি হওয়ার পর তার আখলাক ও পড়াশোনায় অসাধারণ পরিবর্তন এসেছে।',name:'রহিমা খানম',role:'অভিভাবক, ৫ম শ্রেণি শিক্ষার্থীর মা'},{text:'আমার মেয়ে মাত্র দুই বছরে কুরআনের বড় অংশ মুখস্থ করেছে।',name:'মোহাম্মদ হাসান',role:'অভিভাবক, হিফজ বিভাগ শিক্ষার্থীর বাবা'}],
+  faq:[{q:'ছেলে ও মেয়ে উভয়ই ভর্তি হতে পারবে?',a:'হ্যাঁ, উভয়ের জন্য আলাদা বিভাগ আছে।'},{q:'আবাসিক সুবিধা আছে?',a:'হ্যাঁ, নিরাপদ হোস্টেল সুবিধা রয়েছে।'},{q:'সরকারি সনদ পাওয়া যাবে?',a:'হ্যাঁ, একাডেমিক বিভাগ বোর্ড পরীক্ষায় অংশ নেয়।'},{q:'মাসিক বেতন কত?',a:'বিভাগ ভেদে বেতন ভিন্ন। অফিসে যোগাযোগ করুন।'},{q:'ভর্তির জন্য কী কী কাগজ লাগবে?',a:'জন্মনিবন্ধন, ২ কপি ছবি এবং আগের প্রতিষ্ঠানের ছাড়পত্র।'}],
+  calendar:{ months:[
+    { month:'জুন ২০২৬', events:[{day:'১',mon:'জুন',type:'ev-exam',title:'অর্ধবার্ষিক পরীক্ষা শুরু',desc:'সব বিভাগ'},{day:'১০',mon:'জুন',type:'ev-fee',title:'মাসিক ফি পরিশোধের শেষ তারিখ',desc:''},{day:'১৫',mon:'জুন',type:'ev-event',title:'হিফজ সমাপনী অনুষ্ঠান',desc:'বিকাল ৩টা'}]},
+    { month:'জুলাই ২০২৬', events:[{day:'১',mon:'জুলাই',type:'ev-holiday',title:'গ্রীষ্মকালীন ছুটি শুরু',desc:'১৫ জুলাই পর্যন্ত'},{day:'১৫',mon:'জুলাই',type:'ev-holiday',title:'মাদরাসা পুনরায় খোলা',desc:''},{day:'২৫',mon:'জুলাই',type:'ev-exam',title:'প্রথম সাময়িক পরীক্ষা',desc:''}]},
+  ]},
+  gallery: { images: [] },
+  contact:{ phone:'+880 1901 638670', email:'admin@madrasahmanarulhuda.org', whatsapp:'8801901638670', hours:'শনি–বৃহঃ, সকাল ৮টা – বিকাল ৫টা', address:'গাজীপুর, ঢাকা, বাংলাদেশ', facebook:'https://www.facebook.com/madrasamanarulhuda/', youtube:'' },
+  admission_notice:{ text:'২০২৬ শিক্ষাবর্ষে হিফজ, নাজেরা, নুরানী ও একাডেমিক বিভাগে ভর্তি চলছে', btn:'আজই আবেদন করুন →', link:'erp/admission.html' }
+};
+
+let D = JSON.parse(JSON.stringify(DEF));
+
+// ── AUTH ─────────────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = '../erp/login.html'; return; }
+  const uDoc = await getDoc(doc(db,'users',user.uid));
+  const u    = uDoc.exists() ? uDoc.data() : {};
+
+  // ── Role Guard: শুধু admin ────────────────────────────────
+  if (!uDoc.exists() || u.role !== 'admin') {
+    // Admin না হলে ERP dashboard-এ redirect
+    alert('এই পেজটি শুধুমাত্র Admin-এর জন্য।');
+    window.location.href = '../erp/index.html';
+    return;
+  }
+
+  document.getElementById('tb-sub').textContent = u.name || user.email;
+  document.body.style.visibility = 'visible'; // Auth OK — show page
+  await loadAll();
+});
+
+// ── LOAD ─────────────────────────────────────────────────────
+async function loadAll() {
+  try {
+    const [hpSnap, calSnap, brandSnap] = await Promise.all([
+      getDoc(doc(db,'homepage','content')),
+      getDoc(doc(db,'homepage','calendar')),
+      getDoc(doc(db,'homepage','branding')),
+    ]);
+    if (hpSnap.exists()) { const fd=hpSnap.data(); Object.keys(DEF).filter(k=>!['calendar','branding'].includes(k)).forEach(k=>{ if(fd[k]) D[k]=fd[k]; }); if(fd.about) D.about = {...DEF.about, ...fd.about}; }
+    if (calSnap.exists() && calSnap.data().months) D.calendar.months = calSnap.data().months;
+    if (brandSnap.exists()) D.branding = { ...DEF.branding, ...brandSnap.data() };
+  } catch(e) {}
+  populateAll();
+  renderThemes();
+  renderColorPickers();
+  applyBrandingPreview(D.branding);
+}
+
+// ── POPULATE FORMS ────────────────────────────────────────────
+function populateAll() {
+  v('b-name-bn',D.basic.name_bn); v('b-name-en',D.basic.name_en);
+  v('b-location',D.basic.location); v('b-tagline',D.basic.tagline);
+  v('h-l1',D.hero.line1); v('h-l2',D.hero.line2); v('h-l3',D.hero.line3); v('h-bg-img',D.hero.bg_image||'');
+  v('h-arabic',D.hero.arabic); v('h-desc',D.hero.desc);
+  v('h-btn1',D.hero.btn1); v('h-btn2',D.hero.btn2);
+  v('hifz-total',D.hifz.total); v('hifz-label',D.hifz.label);
+  v('c-phone',D.contact.phone); v('c-email',D.contact.email);
+  v('c-whatsapp',D.contact.whatsapp); v('c-hours',D.contact.hours);
+  v('c-address',D.contact.address); v('c-facebook',D.contact.facebook||'');
+  v('c-youtube',D.contact.youtube||'');
+  v('an-text',D.admission_notice.text); v('an-btn',D.admission_notice.btn);
+  v('an-link',D.admission_notice.link);
+  // About
+  v('ab-img',           D.about.image_url||'');
+  v('ab-badge-num',     D.about.badge_num||'');
+  v('ab-badge-text',    D.about.badge_text||'');
+  v('ab-arabic',        D.about.arabic||'');
+  v('ab-title',         (D.about.title||'').replace(/<[^>]+>/g,''));
+  v('ab-desc',          D.about.desc||'');
+  v('ab-founder-name',  D.about.founder_name||'');
+  v('ab-founder-role',  D.about.founder_role||'');
+  v('ab-founder-av',    D.about.founder_av||'');
+  v('ab-founder-img',   D.about.founder_img||'');
+  v('ab-founder-quote', D.about.founder_quote||'');
+  renderAboutFeatures();
+  previewAboutImg();
+  // Branding
+  v('logo-url',D.branding.logo_url||'');
+  v('logo-letter',D.branding.logo_letter||'م');
+  updateLogoPreview();
+  // Dynamic
+  renderStats(); renderPrograms(); renderWhy();
+  if(!D.gallery) D.gallery = {images:[]};
+  renderGallery();
+  renderHM(); renderHR(); renderTeachers();
+  renderActivities(); renderRecent(); renderTesti();
+  renderFaq(); renderCalendar();
+}
+
+function v(id,val){ const el=document.getElementById(id); if(el&&val!==undefined) el.value=val; }
+function g(id){ const el=document.getElementById(id); return el?el.value.trim():''; }
+
+// ── BRANDING ─────────────────────────────────────────────────
+function renderThemes() {
+  document.getElementById('theme-grid').innerHTML = THEMES.map(t => `
+    <div class="theme-card ${D.branding.theme_id===t.id?'selected':''}" id="theme-${t.id}" onclick="selectTheme('${t.id}')">
+      <div class="theme-preview">
+        <div class="theme-swatch" style="background:${t.primary}"></div>
+        <div class="theme-swatch" style="background:${t.accent}"></div>
+        <div class="theme-swatch" style="background:${t.primary_light}"></div>
+      </div>
+      <div class="theme-name bn">${t.name}</div>
+      <div class="theme-desc bn">${t.desc}</div>
+    </div>`).join('');
+}
+
+function renderColorPickers() {
+  document.getElementById('color-pickers').innerHTML = COLOR_FIELDS.map(f => `
+    <div class="color-picker-row">
+      <div>
+        <div class="form-label bn" style="margin-bottom:2px">${f.label}</div>
+        ${f.hint ? `<div class="form-hint bn">${f.hint}</div>` : ''}
+      </div>
+      <div class="color-input-wrap">
+        <input type="color" class="color-picker-input" id="cp-${f.key}"
+          value="${D.branding[f.key]||'#000000'}"
+          oninput="syncColorHex('${f.key}',this.value)">
+        <input type="text" class="color-hex-input" id="ch-${f.key}"
+          value="${(D.branding[f.key]||'#000000').toUpperCase()}" maxlength="7"
+          oninput="syncColorPicker('${f.key}',this.value)">
+      </div>
+    </div>`).join('');
+}
+
+window.selectTheme = function(id) {
+  const t = THEMES.find(x=>x.id===id);
+  if (!t) return;
+  D.branding.theme_id  = id;
+  D.branding.primary       = t.primary;
+  D.branding.primary_mid   = t.primary_mid;
+  D.branding.primary_light = t.primary_light;
+  D.branding.accent        = t.accent;
+  D.branding.accent_light  = t.accent_light;
+  // Update pickers
+  COLOR_FIELDS.forEach(f => {
+    const cp = document.getElementById('cp-'+f.key);
+    const ch = document.getElementById('ch-'+f.key);
+    if (cp) cp.value = D.branding[f.key];
+    if (ch) ch.value = D.branding[f.key].toUpperCase();
+  });
+  // Update selected state
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('theme-'+id)?.classList.add('selected');
+  applyBrandingPreview(D.branding);
+};
+
+window.syncColorHex = function(key, val) {
+  D.branding[key] = val;
+  const ch = document.getElementById('ch-'+key);
+  if (ch) ch.value = val.toUpperCase();
+  D.branding.theme_id = 'custom';
+  document.querySelectorAll('.theme-card').forEach(c=>c.classList.remove('selected'));
+  applyBrandingPreview(D.branding);
+};
+window.syncColorPicker = function(key, val) {
+  if (!/^#[0-9A-Fa-f]{6}$/.test(val)) return;
+  D.branding[key] = val;
+  const cp = document.getElementById('cp-'+key);
+  if (cp) cp.value = val;
+  applyBrandingPreview(D.branding);
+};
+
+function applyBrandingPreview(b) {
+  // Update live preview bar
+  const bar = document.getElementById('live-preview-bar');
+  if (bar) bar.style.background = b.primary;
+  const btn = document.getElementById('lp-btn');
+  if (btn) { btn.style.background = b.accent; btn.style.color = '#1A1300'; }
+  // Update topbar mark color
+  const mark = document.getElementById('tb-mark');
+  if (mark) mark.style.background = b.primary;
+  // Update logo preview
+  updateLogoPreview();
+}
+
+window.updateLogoPreview = function() {
+  const url    = g('logo-url');
+  const letter = g('logo-letter') || 'م';
+  const box    = document.getElementById('logo-preview-box');
+  const lpMark = document.getElementById('lp-mark');
+  const tbMark = document.getElementById('tb-mark');
+
+  if (url) {
+    const imgHTML = `<img src="${url}" alt="Logo" onerror="this.parentElement.textContent='${letter}'">`;
+    if (box)    { box.innerHTML = imgHTML; box.classList.add('has-logo'); }
+    if (lpMark) lpMark.innerHTML = `<img src="${url}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:11px" onerror="this.parentElement.textContent='${letter}'">`;
+    if (tbMark) tbMark.innerHTML = `<img src="${url}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:9px" onerror="this.parentElement.textContent='${letter}'">`;
+  } else {
+    if (box)    { box.textContent = letter; box.classList.remove('has-logo'); }
+    if (lpMark) lpMark.textContent = letter;
+    if (tbMark) tbMark.textContent = letter;
+  }
+  // Update lp-name
+  const lpName = document.getElementById('lp-name');
+  if (lpName) lpName.textContent = g('b-name-bn') || D.basic.name_bn;
+};
+
+window.saveBranding = async function() {
+  D.branding.logo_url    = g('logo-url');
+  D.branding.logo_letter = g('logo-letter') || 'م';
+  // Collect current color values
+  COLOR_FIELDS.forEach(f => {
+    const val = g('ch-'+f.key);
+    if (/^#[0-9A-Fa-f]{6}$/.test(val)) D.branding[f.key] = val;
+  });
+
+  const btn = document.getElementById('branding-save-btn');
+  btn.disabled=true; btn.innerHTML='<div class="spinner"></div> সংরক্ষণ হচ্ছে...';
+
+  try {
+    await setDoc(doc(db,'homepage','branding'), D.branding);
+    toast('✓ ব্র্যান্ডিং সংরক্ষিত — homepage reload করুন');
+  } catch(e) {
+    toast('সমস্যা: '+e.message, 'error');
+  } finally {
+    btn.disabled=false;
+    btn.innerHTML='<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>ব্র্যান্ডিং সংরক্ষণ করুন';
+  }
+};
+
+// ── DYNAMIC RENDERS ───────────────────────────────────────────
+function renderAboutFeatures() {
+  const el = document.getElementById('about-features-editor');
+  if (!el) return;
+  const features = D.about.features || [{icon:'📖',title:'',desc:''},{icon:'🌍',title:'',desc:''},{icon:'🎓',title:'',desc:''}];
+  el.innerHTML = features.map((f,i)=>`
+    <div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;margin-bottom:10px;padding:12px;background:var(--bg);border-radius:9px">
+      <input class="form-input" id="af-icon-${i}" value="${f.icon}" style="text-align:center;font-size:22px">
+      <input class="form-input bn" id="af-title-${i}" value="${f.title}" placeholder="শিরোনাম">
+      <input class="form-input bn" id="af-desc-${i}" value="${f.desc}" placeholder="বিবরণ">
+    </div>`).join('');
+  D.about.features = features;
+}
+
+window.previewAboutImg = function() {
+  const url = g('ab-img');
+  const prev = document.getElementById('about-img-preview');
+  if (!prev) return;
+  if (url) {
+    prev.innerHTML = `<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.parentElement.textContent='🕌'">`;
+  } else {
+    prev.textContent = '🕌';
+  }
+};
+
+function renderStats() {
+  document.getElementById('stats-editor').innerHTML = D.stats.map((s,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:var(--bg);border-radius:9px;margin-bottom:10px">
+      <div><label class="form-label bn">সংখ্যা ${i+1}</label><input class="form-input" id="st-n-${i}" value="${s.number}" placeholder="৫০০+"></div>
+      <div><label class="form-label bn">লেবেল</label><input class="form-input bn" id="st-l-${i}" value="${s.label}"></div>
+    </div>`).join('');
+}
+
+function renderPrograms() {
+  document.getElementById('programs-editor').innerHTML = D.programs.map((p,i)=>`
+    <div class="dyn-row">
+      <div class="dyn-head"><div class="dyn-title bn">প্রোগ্রাম ${i+1}</div><button class="dyn-remove bn" onclick="D.programs.splice(${i},1);renderPrograms()">মুছুন</button></div>
+      <div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;margin-bottom:8px">
+        <input class="form-input" id="pg-i-${i}" value="${p.icon}" style="text-align:center;font-size:22px">
+        <input class="form-input bn" id="pg-t-${i}" value="${p.title}" placeholder="নাম">
+        <input class="form-input bn" id="pg-a-${i}" value="${p.age}" placeholder="বয়স">
+      </div>
+      <input class="form-input bn" id="pg-d-${i}" value="${p.desc}" placeholder="বিবরণ">
+    </div>`).join('');
+}
+
+function renderWhy() {
+  document.getElementById('why-editor').innerHTML = D.why.map((w,i)=>`
+    <div class="dyn-row">
+      <div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;margin-bottom:8px">
+        <input class="form-input" id="wy-i-${i}" value="${w.icon}" style="text-align:center;font-size:20px">
+        <input class="form-input bn" id="wy-t-${i}" value="${w.title}" placeholder="শিরোনাম">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-family:var(--fn)">
+          <input type="checkbox" id="wy-f-${i}" ${w.featured?'checked':''} style="accent-color:var(--g)"> Featured
+        </label>
+      </div>
+      <textarea class="form-textarea bn" id="wy-d-${i}" rows="2">${w.desc}</textarea>
+    </div>`).join('');
+}
+
+function renderHM() {
+  document.getElementById('hifz-milestones').innerHTML = D.hifz.milestones.map((m,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;padding:10px;background:var(--bg);border-radius:9px">
+      <input class="form-input" id="hm-y-${i}" value="${m.year}" placeholder="২০২৫">
+      <input type="number" class="form-input" id="hm-c-${i}" value="${m.count}" min="0">
+      <button onclick="D.hifz.milestones.splice(${i},1);renderHM()" style="width:34px;height:42px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);border:none;cursor:pointer">✕</button>
+    </div>`).join('');
+}
+
+function renderHR() {
+  document.getElementById('hifz-recent').innerHTML = D.hifz.recent.map((r,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;padding:10px;background:var(--bg);border-radius:9px">
+      <input class="form-input bn" id="hr-n-${i}" value="${r.name}" placeholder="নাম">
+      <input class="form-input" id="hr-y-${i}" value="${r.year}" placeholder="২০২৫">
+      <button onclick="D.hifz.recent.splice(${i},1);renderHR()" style="width:34px;height:42px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);border:none;cursor:pointer">✕</button>
+    </div>`).join('');
+}
+
+function renderTeachers() {
+  document.getElementById('teachers-editor').innerHTML = D.teachers.map((t,i)=>`
+    <div class="dyn-row">
+      <div class="dyn-head"><div class="dyn-title bn">শিক্ষক ${i+1}</div><button class="dyn-remove bn" onclick="D.teachers.splice(${i},1);renderTeachers()">মুছুন</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input class="form-input bn" id="tc-n-${i}" value="${t.name}" placeholder="নাম">
+        <input class="form-input bn" id="tc-r-${i}" value="${t.role}" placeholder="পদবি">
+        <input class="form-input bn" id="tc-e-${i}" value="${t.edu}" placeholder="শিক্ষাপ্রতিষ্ঠান">
+        <input type="url" class="form-input" id="tc-a-${i}" value="${t.avatar||''}" placeholder="ছবির URL">
+      </div>
+    </div>`).join('');
+}
+
+function renderActivities() {
+  document.getElementById('act-chips').innerHTML = D.activities.map((a,i)=>`
+    <div style="display:flex;align-items:center;gap:6px;background:var(--card);border:0.5px solid var(--border);border-radius:20px;padding:5px 10px 5px 12px;font-size:12.5px;font-family:var(--fn)">
+      ${a.emoji} ${a.name}
+      <button onclick="D.activities.splice(${i},1);renderActivities()" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px">✕</button>
+    </div>`).join('');
+}
+
+function renderRecent() {
+  document.getElementById('recent-editor').innerHTML = D.recent_activities.map((r,i)=>`
+    <div class="dyn-row">
+      <div class="dyn-head"><div class="dyn-title bn">কার্যক্রম ${i+1}</div><button class="dyn-remove bn" onclick="D.recent_activities.splice(${i},1);renderRecent()">মুছুন</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">
+        <input class="form-input bn" id="ra-t-${i}" value="${r.title}" placeholder="শিরোনাম">
+        <input class="form-input bn" id="ra-d-${i}" value="${r.date}" placeholder="মে ২০২৬">
+        <select class="form-select bn" id="ra-ty-${i}">
+          <option ${r.type==='পুরস্কার'?'selected':''}>পুরস্কার</option>
+          <option ${r.type==='অনুষ্ঠান'?'selected':''}>অনুষ্ঠান</option>
+          <option ${r.type==='প্রতিযোগিতা'?'selected':''}>প্রতিযোগিতা</option>
+          <option ${r.type==='শিক্ষা'?'selected':''}>শিক্ষা</option>
+        </select>
+        <input type="url" class="form-input" id="ra-i-${i}" value="${r.image||''}" placeholder="ছবির URL">
+      </div>
+      <textarea class="form-textarea bn" id="ra-ds-${i}" rows="2">${r.desc}</textarea>
+    </div>`).join('');
+}
+
+function renderTesti() {
+  document.getElementById('testi-editor').innerHTML = D.testimonials.map((t,i)=>`
+    <div class="dyn-row">
+      <div class="dyn-head"><div class="dyn-title bn">মন্তব্য ${i+1}</div><button class="dyn-remove bn" onclick="D.testimonials.splice(${i},1);renderTesti()">মুছুন</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">
+        <input class="form-input bn" id="ts-n-${i}" value="${t.name}" placeholder="নাম">
+        <input class="form-input bn" id="ts-r-${i}" value="${t.role}" placeholder="পরিচয়">
+      </div>
+      <textarea class="form-textarea bn" id="ts-t-${i}" rows="3">${t.text}</textarea>
+    </div>`).join('');
+}
+
+function renderFaq() {
+  document.getElementById('faq-editor').innerHTML = D.faq.map((f,i)=>`
+    <div class="dyn-row">
+      <div class="dyn-head"><div class="dyn-title bn">প্রশ্ন ${i+1}</div><button class="dyn-remove bn" onclick="D.faq.splice(${i},1);renderFaq()">মুছুন</button></div>
+      <input class="form-input bn" id="fq-q-${i}" value="${f.q}" placeholder="প্রশ্ন" style="margin-bottom:8px">
+      <textarea class="form-textarea bn" id="fq-a-${i}" rows="2">${f.a}</textarea>
+    </div>`).join('');
+}
+
+function renderCalendar() {
+  document.getElementById('calendar-editor').innerHTML = D.calendar.months.map((m,mi)=>`
+    <div class="dyn-row">
+      <div class="dyn-head">
+        <input class="form-input bn" id="cm-${mi}" value="${m.month}" placeholder="জুন ২০২৬" style="font-weight:700;width:180px">
+        <button class="dyn-remove bn" onclick="D.calendar.months.splice(${mi},1);renderCalendar()">মাস মুছুন</button>
+      </div>
+      ${m.events.map((e,ei)=>`
+        <div style="display:grid;grid-template-columns:60px 60px 110px 1fr auto;gap:8px;margin-bottom:7px;padding:8px;background:var(--card);border-radius:8px;border:0.5px solid var(--border)">
+          <input class="form-input" id="ce-d-${mi}-${ei}" value="${e.day}" placeholder="১৫" style="text-align:center;font-weight:700">
+          <input class="form-input bn" id="ce-m-${mi}-${ei}" value="${e.mon}" placeholder="জুন">
+          <select class="form-select bn" id="ce-t-${mi}-${ei}">
+            <option value="ev-exam" ${e.type==='ev-exam'?'selected':''}>পরীক্ষা</option>
+            <option value="ev-holiday" ${e.type==='ev-holiday'?'selected':''}>ছুটি</option>
+            <option value="ev-event" ${e.type==='ev-event'?'selected':''}>অনুষ্ঠান</option>
+            <option value="ev-fee" ${e.type==='ev-fee'?'selected':''}>ফি</option>
+          </select>
+          <input class="form-input bn" id="ce-ti-${mi}-${ei}" value="${e.title}" placeholder="ইভেন্ট">
+          <button onclick="D.calendar.months[${mi}].events.splice(${ei},1);renderCalendar()" style="width:34px;height:42px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);border:none;cursor:pointer;flex-shrink:0">✕</button>
+        </div>`).join('')}
+      <button onclick="D.calendar.months[${mi}].events.push({day:'',mon:'',type:'ev-event',title:'',desc:''});renderCalendar()" style="padding:6px 14px;border-radius:7px;border:0.5px dashed rgba(21,94,66,0.4);background:var(--green-bg);color:var(--green-txt);font-size:12.5px;font-family:var(--fn);cursor:pointer;margin-top:4px">+ ইভেন্ট</button>
+    </div>`).join('');
+}
+
+// ── COLLECT & SAVE ────────────────────────────────────────────
+function collect(section) {
+  if(section==='gallery') {
+    D.gallery.images = (D.gallery.images||[]).map((_,i)=>({
+      url:     g('gi-url-'+i),
+      caption: g('gi-cap-'+i)
+    })).filter(img=>img.url);
+  }
+  else if(section==='basic')    D.basic    = { name_bn:g('b-name-bn'), name_en:g('b-name-en'), logo_letter:g('logo-letter')||'م', location:g('b-location'), tagline:g('b-tagline') };
+  else if(section==='hero')D.hero     = { line1:g('h-l1'), line2:g('h-l2'), line3:g('h-l3'), arabic:g('h-arabic'), desc:g('h-desc'), btn1:g('h-btn1'), btn2:g('h-btn2'), bg_image:g('h-bg-img') };
+  else if(section==='stats') D.stats  = D.stats.map((_,i)=>({ number:g('st-n-'+i), label:g('st-l-'+i) }));
+  else if(section==='programs') D.programs = D.programs.map((_,i)=>({ icon:g('pg-i-'+i)||'📚', title:g('pg-t-'+i), desc:g('pg-d-'+i), age:g('pg-a-'+i) }));
+  else if(section==='why') D.why      = D.why.map((_,i)=>({ icon:g('wy-i-'+i), title:g('wy-t-'+i), desc:g('wy-d-'+i), featured:!!document.getElementById('wy-f-'+i)?.checked }));
+  else if(section==='hifz') { D.hifz.total=g('hifz-total'); D.hifz.label=g('hifz-label'); D.hifz.milestones=D.hifz.milestones.map((_,i)=>({year:g('hm-y-'+i),count:parseInt(g('hm-c-'+i))||0})); D.hifz.recent=D.hifz.recent.map((_,i)=>({name:g('hr-n-'+i),year:g('hr-y-'+i)})); }
+  else if(section==='teachers') D.teachers = D.teachers.map((_,i)=>({ name:g('tc-n-'+i), role:g('tc-r-'+i), edu:g('tc-e-'+i), avatar:g('tc-a-'+i) }));
+  else if(section==='recent_activities') D.recent_activities = D.recent_activities.map((_,i)=>({ title:g('ra-t-'+i), date:g('ra-d-'+i), type:g('ra-ty-'+i)||'অনুষ্ঠান', desc:g('ra-ds-'+i), image:g('ra-i-'+i) }));
+  else if(section==='testimonials') D.testimonials = D.testimonials.map((_,i)=>({ name:g('ts-n-'+i), role:g('ts-r-'+i), text:g('ts-t-'+i) }));
+  else if(section==='faq') D.faq = D.faq.map((_,i)=>({ q:g('fq-q-'+i), a:document.getElementById('fq-a-'+i)?.value.trim()||'' }));
+  else if(section==='calendar') D.calendar.months = D.calendar.months.map((m,mi)=>({ month:g('cm-'+mi), events:m.events.map((_,ei)=>({ day:g(`ce-d-${mi}-${ei}`), mon:g(`ce-m-${mi}-${ei}`), type:g(`ce-t-${mi}-${ei}`)||'ev-event', title:g(`ce-ti-${mi}-${ei}`), desc:'' })) }));
+  else if(section==='contact') D.contact = { phone:g('c-phone'), email:g('c-email'), whatsapp:g('c-whatsapp'), hours:g('c-hours'), address:g('c-address'), facebook:g('c-facebook'), youtube:g('c-youtube') };
+  else if(section==='admission_notice') D.admission_notice = { text:g('an-text'), btn:g('an-btn'), link:g('an-link') };
+  else if(section==='activities') { /* already in D */ }
+}
+
+
+// ── Security: Input Sanitizer ─────────────────────────────
+function sanitizeInput(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#x27;');
+}
+function sanitizeObj(obj) {
+  if (typeof obj !== 'object' || obj === null) return obj;
+  const result = {};
+  for (const key in obj) {
+    if (typeof obj[key] === 'string') result[key] = sanitizeInput(obj[key]);
+    else if (typeof obj[key] === 'object') result[key] = sanitizeObj(obj[key]);
+    else result[key] = obj[key];
+  }
+  return result;
+}
+
+window.save = async function(section) {
+  collect(section);
+  const panelId = section==='admission_notice'?'notice':section==='recent_activities'?'recent':section==='calendar'?'calendar':section;
+  const btn = document.querySelector(`#panel-${panelId} .save-btn`);
+  if(btn){btn.disabled=true;btn.innerHTML='<div class="spinner"></div> সংরক্ষণ হচ্ছে...';}
+  try {
+    if (section==='calendar') {
+      await setDoc(doc(db,'homepage','calendar'),{months:D.calendar.months});
+    } else {
+      const {calendar,...rest} = D;
+      await setDoc(doc(db,'homepage','content'), rest);
+    }
+    toast('✓ সংরক্ষিত হয়েছে — homepage reload করুন');
+  } catch(e) { toast('সমস্যা: '+e.message,'error'); }
+  finally {
+    if(btn){btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>সংরক্ষণ করুন';}
+  }
+};
+
+window.saveCurrentPanel = function() {
+  const active = document.querySelector('.panel.active');
+  if (!active) return;
+  const id = active.id.replace('panel-','');
+  if (id==='branding') { saveBranding(); return; }
+  const map = {notice:'admission_notice',recent:'recent_activities'};
+  window.save(map[id]||id);
+};
+
+// ── ADD HELPERS ───────────────────────────────────────────────
+
+function renderGallery() {
+  const el = document.getElementById('gallery-editor');
+  if (!el) return;
+  const images = D.gallery.images || [];
+  el.innerHTML = images.map((img,i) => `
+    <div style="display:grid;grid-template-columns:80px 1fr auto;gap:12px;align-items:center;padding:12px;background:var(--bg);border-radius:9px;margin-bottom:8px">
+      <div style="width:80px;height:60px;border-radius:8px;overflow:hidden;background:var(--card);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px">
+        ${img.url ? `<img src="${img.url}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent='🖼️'">` : '🖼️'}
+      </div>
+      <div>
+        <input class="form-input" id="gi-url-${i}" value="${img.url||''}" placeholder="https://i.ibb.co/... (Direct Link)" style="margin-bottom:6px" oninput="D.gallery.images[${i}].url=this.value;renderGallery()">
+        <input class="form-input bn" id="gi-cap-${i}" value="${img.caption||''}" placeholder="ছবির বিবরণ (ঐচ্ছিক)">
+      </div>
+      <button onclick="D.gallery.images.splice(${i},1);renderGallery()" style="width:34px;height:34px;border-radius:8px;background:var(--red-bg);color:var(--red-txt);border:none;cursor:pointer;flex-shrink:0">✕</button>
+    </div>`).join('') || '<div style="text-align:center;padding:24px;color:var(--text3);font-family:var(--fn)">কোনো ছবি নেই — নিচের বাটন দিয়ে যোগ করুন</div>';
+}
+
+window.addGalleryImg = () => {
+  if ((D.gallery.images||[]).length >= 12) { toast('সর্বোচ্চ ১২টি ছবি','error'); return; }
+  if (!D.gallery.images) D.gallery.images = [];
+  D.gallery.images.push({url:'',caption:''});
+  renderGallery();
+};
+
+window.addProg    = ()=>{if(D.programs.length>=6){toast('সর্বোচ্চ ৬টি','error');return;}D.programs.push({icon:'📚',title:'',desc:'',age:''});renderPrograms();};
+window.addHM      = ()=>{D.hifz.milestones.push({year:'',count:0});renderHM();};
+window.addHR      = ()=>{D.hifz.recent.push({name:'',year:''});renderHR();};
+window.addTeacher = ()=>{D.teachers.push({name:'',role:'',edu:'',avatar:''});renderTeachers();};
+window.addActivity= ()=>{const e=g('new-act-emoji')||'📌',n=g('new-act-name');if(!n){toast('নাম দিন','error');return;}D.activities.push({emoji:e,name:n});document.getElementById('new-act-emoji').value='';document.getElementById('new-act-name').value='';renderActivities();};
+window.addRecent  = ()=>{D.recent_activities.push({title:'',date:'',type:'অনুষ্ঠান',desc:'',image:''});renderRecent();};
+window.addTesti   = ()=>{if(D.testimonials.length>=4){toast('সর্বোচ্চ ৪টি','error');return;}D.testimonials.push({name:'',role:'',text:''});renderTesti();};
+window.addFaq     = ()=>{D.faq.push({q:'',a:''});renderFaq();};
+window.addCalMonth= ()=>{D.calendar.months.push({month:'',events:[]});renderCalendar();};
+
+// ── PANEL SWITCH ──────────────────────────────────────────────
+window.show = function(id, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+  if(id==='branding') updateLogoPreview();
+};
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg,type='success'){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);border:0.5px solid var(--border);border-left:3px solid ${type==='error'?'var(--red-txt)':'var(--green-txt)'};border-radius:10px;padding:14px 20px;font-family:var(--fn);font-size:14px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,0.1);animation:slideIn 0.3s ease;max-width:360px`;
+  t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4000);
+}
+</script>
+</body>
+</html>
