@@ -191,8 +191,8 @@
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label bn">বয়স</label>
-          <input type="number" class="form-input" id="f-age" placeholder="বয়স (বছর)" min="3" max="25">
+          <label class="form-label bn">জন্ম তারিখ</label>
+          <input type="date" class="form-input" id="f-age">
         </div>
         <div class="form-group">
           <label class="form-label bn">আবাসিক ধরন</label>
@@ -205,6 +205,11 @@
         <div class="form-group">
           <label class="form-label bn">ভর্তির তারিখ</label>
           <input type="date" class="form-input" id="f-admdate">
+        </div>
+        <div class="form-group">
+          <label class="form-label bn">ছবির URL (ঐচ্ছিক)</label>
+          <input type="url" class="form-input" id="f-photo" placeholder="https://i.ibb.co/... (Imgbb Direct Link)">
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--fn-bn);margin-top:4px">imgbb.com থেকে ছবি upload করে Direct Link দিন</div>
         </div>
         <div class="form-group" style="grid-column:1/-1">
           <label class="form-label bn">অভিভাবকের নাম *</label>
@@ -375,14 +380,17 @@ function renderStudents() {
 }
 
 function renderCard(s, i) {
-  const color  = AVATAR_COLORS[i % AVATAR_COLORS.length];
+  const color    = AVATAR_COLORS[i % AVATAR_COLORS.length];
   const initials = (s.name||'??').slice(0,2);
+  const avatarHTML = s.photo
+    ? `<img src="${s.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.parentElement.innerHTML='${initials}';this.parentElement.style.background=''">`
+    : initials;
   const typeBadge = { residential:'badge-blue', 'non-residential':'badge-gray', daycare:'badge-amber' };
   const typeLabel = { residential:'আবাসিক', 'non-residential':'অনাবাসিক', daycare:'ডে কেয়ার' };
   return `
     <div class="student-card" onclick="openDetail('${s.id}')">
       <div class="sc-top">
-        <div class="sc-avatar ${color}">${initials}</div>
+        <div class="sc-avatar ${color}">${avatarHTML}</div>
         <div>
           <div class="sc-name">${s.name||'—'}</div>
           <div class="sc-roll">${s.rollNo||''} · ${s.className||''}</div>
@@ -581,7 +589,9 @@ window.openDetail = function(id) {
   document.getElementById('detail-title').textContent = s.name || 'শিক্ষার্থীর তথ্য';
   document.getElementById('detail-body').innerHTML = `
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
-      <div class="sc-avatar ${color}" style="width:56px;height:56px;font-size:20px;border-radius:50%">${(s.name||'??').slice(0,2)}</div>
+      <div class="sc-avatar ${color}" style="width:64px;height:64px;font-size:20px;border-radius:50%;overflow:hidden;flex-shrink:0">
+        ${s.photo ? `<img src="${s.photo}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.textContent='${(s.name||'??').slice(0,2)}'">` : (s.name||'??').slice(0,2)}
+      </div>
       <div>
         <div style="font-size:17px;font-weight:700;font-family:var(--fn);color:var(--text)">${s.name||'—'}</div>
         <div style="font-size:12px;color:var(--text3);margin-top:3px">${s.rollNo||''} · ${s.department||''} · ${s.className||''}</div>
